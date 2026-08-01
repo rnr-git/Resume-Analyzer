@@ -24,7 +24,7 @@ export default function App() {
   const loadSampleData = async () => {
     setIsLoading(true);
     try {
-      const res = await axios.get('http://localhost:8000/api/sample');
+      const res = await axios.get('https://resume-backend-api-mk2s.onrender.com/api/sample');
       setAnalysisData(res.data);
     } catch (err) {
       console.log('Backend offline, using offline sample data:', err);
@@ -115,7 +115,7 @@ export default function App() {
     formData.append('target_role', role || targetRole);
 
     try {
-      const res = await axios.post('http://localhost:8000/api/upload', formData, {
+      const res = await axios.post('https://resume-backend-api-mk2s.onrender.com/api/upload', formData, {
         headers: { 'Content-Type': 'multipart/form-data' }
       });
       setAnalysisData(res.data);
