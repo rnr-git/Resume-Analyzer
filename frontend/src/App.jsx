@@ -146,10 +146,10 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#080B14] text-slate-100 selection:bg-violet-500 selection:text-white relative">
-      {/* Animated Background Cyber Orbs */}
-      <div className="fixed top-20 left-10 w-96 h-96 bg-violet-600/15 rounded-full blur-[128px] pointer-events-none animate-pulse-slow" />
-      <div className="fixed bottom-10 right-10 w-96 h-96 bg-cyan-500/15 rounded-full blur-[128px] pointer-events-none animate-pulse-slow" style={{ animationDelay: '2s' }} />
-      <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-pink-500/10 rounded-full blur-[160px] pointer-events-none animate-pulse-slow" style={{ animationDelay: '4s' }} />
+      {/* Static Cyber Orbs for Performance */}
+      <div className="fixed top-20 left-10 w-96 h-96 bg-violet-600/15 rounded-full blur-[128px] pointer-events-none will-change-transform" />
+      <div className="fixed bottom-10 right-10 w-96 h-96 bg-cyan-500/15 rounded-full blur-[128px] pointer-events-none will-change-transform" />
+      <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-pink-500/10 rounded-full blur-[160px] pointer-events-none will-change-transform" />
 
       <Navbar activeTab={activeTab} setActiveTab={setActiveTab} onRefresh={handleRefresh} />
 
@@ -206,16 +206,7 @@ export default function App() {
         )}
       </main>
 
-      <footer className="border-t border-white/10 bg-[#080B14]/80 backdrop-blur-md py-8 text-center text-xs text-slate-500 relative z-10">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 font-medium">
-          <p className="text-slate-400">© 2026 AI Resume Analyzer & Job Matcher. Built with cutting-edge Neural AI & React.</p>
-          <div className="flex items-center space-x-4">
-            <span className="px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/30 text-violet-400 font-bold">Neural Engine v3.0</span>
-            <span>•</span>
-            <span className="text-cyan-400 font-semibold">TF-IDF Vector Matching</span>
-          </div>
-        </div>
-      </footer>
+
     </div>
   );
 }

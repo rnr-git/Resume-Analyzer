@@ -53,38 +53,98 @@ export default function ResumeUploader({ onUpload, isLoading, currentData, targe
   };
 
   const roleGroups = {
-    "Computer Science & Software (CSE)": [
-      "Full Stack Developer", "Software Engineer", "Frontend Developer", "Backend Developer", 
-      "Python Developer", "Mobile App Developer", "DevOps Engineer", "Cloud Architect", 
-      "Cybersecurity Analyst", "QA Automation Engineer", "Blockchain Developer", "Site Reliability Engineer"
+    "Technology & IT": [
+      "Software Engineer", "Full Stack Developer", "Frontend Developer", "Backend Developer",
+      "Mobile App Developer", "Game Developer", "DevOps Engineer", "Cloud Architect",
+      "Site Reliability Engineer", "Cybersecurity Analyst", "Information Security Officer",
+      "Database Administrator", "System Administrator", "Network Engineer", "IT Support Specialist",
+      "IT Project Manager", "Blockchain Developer", "Systems Analyst", "QA Automation Engineer"
     ],
-    "AI & Data Science (AIDS)": [
-      "AI Engineer", "ML Engineer", "Data Scientist", "Data Engineer", "NLP Engineer", "Computer Vision Engineer"
+    "Data & Artificial Intelligence": [
+      "Data Scientist", "Data Engineer", "Data Analyst", "Machine Learning Engineer",
+      "AI Engineer", "Computer Vision Engineer", "NLP Engineer", "Business Intelligence Analyst",
+      "Big Data Engineer", "Statistician", "Quantitative Analyst"
     ],
-    "Civil Engineering": [
-      "Structural Engineer", "Site Engineer", "BIM & CAD Modeler", "Geotechnical Engineer"
+    "Engineering (Core & Specialized)": [
+      "Mechanical Engineer", "Electrical Engineer", "Civil Engineer", "Chemical Engineer",
+      "Aerospace Engineer", "Biomedical Engineer", "Environmental Engineer", "Industrial Engineer",
+      "Robotics Engineer", "Automotive Engineer", "Marine Engineer", "Petroleum Engineer",
+      "Structural Engineer", "Materials Engineer", "Geotechnical Engineer", "Acoustic Engineer"
     ],
-    "Mechanical Engineering": [
-      "Mechanical Design Engineer", "Thermal Engineer", "HVAC & Piping Engineer", "Manufacturing & Quality Engineer"
+    "Business & Management": [
+      "Chief Executive Officer (CEO)", "Chief Operating Officer (COO)", "Product Manager",
+      "Project Manager", "Business Analyst", "Operations Manager", "Scrum Master",
+      "Management Consultant", "Business Development Manager", "Strategy Consultant",
+      "Entrepreneur / Founder"
     ],
-    "Automobile Engineering": [
-      "Automotive Design Engineer", "Electric Vehicle (EV) Engineer", "Powertrain Engineer"
+    "Finance & Accounting": [
+      "Chief Financial Officer (CFO)", "Financial Analyst", "Accountant", "Investment Banker",
+      "Actuary", "Auditor", "Tax Consultant", "Risk Manager", "Economist", "Wealth Advisor",
+      "Credit Analyst", "Payroll Specialist", "Underwriter"
     ],
-    "Electrical & Electronics (EEE)": [
-      "Electrical Design Engineer", "Power Systems Engineer", "PLC & Automation Engineer", "Renewable Energy Engineer"
+    "Healthcare & Medical": [
+      "Physician / Doctor", "Surgeon", "Registered Nurse", "Pharmacist", "Dentist",
+      "Physical Therapist", "Occupational Therapist", "Medical Assistant", "Paramedic",
+      "Veterinarian", "Psychiatrist", "Psychologist", "Optometrist", "Radiologic Technologist",
+      "Healthcare Administrator"
     ],
-    "Electronics & Communication (ECE)": [
-      "VLSI Design Engineer", "Embedded Systems Engineer", "IoT Solutions Engineer", "RF & Telecom Engineer"
+    "Sales & Marketing": [
+      "Chief Marketing Officer (CMO)", "Marketing Manager", "Digital Marketing Specialist",
+      "SEO Specialist", "Content Strategist", "Social Media Manager", "Sales Executive",
+      "Account Manager", "Brand Manager", "Public Relations (PR) Specialist", "Market Research Analyst",
+      "Copywriter", "Event Planner"
     ],
-    "Management & Design": [
-      "Product Manager", "UI/UX Designer"
+    "Arts, Media & Design": [
+      "UI/UX Designer", "Graphic Designer", "Art Director", "Video Editor", "Animator",
+      "Photographer", "Journalist", "Author / Writer", "Musician", "Actor", "Interior Designer",
+      "Fashion Designer", "Architect", "Sound Engineer"
+    ],
+    "Education & Training": [
+      "Teacher", "Professor", "Instructional Designer", "School Principal", "Tutor",
+      "Academic Advisor", "Special Education Teacher", "Corporate Trainer"
+    ],
+    "Human Resources": [
+      "Chief HR Officer (CHRO)", "HR Manager", "Talent Acquisition Specialist", "Recruiter",
+      "Employee Relations Manager", "Compensation & Benefits Analyst", "Training & Development Specialist"
+    ],
+    "Legal & Compliance": [
+      "Lawyer / Attorney", "Paralegal", "Corporate Counsel", "Judge", "Compliance Officer",
+      "Legal Secretary", "Contract Administrator"
+    ],
+    "Operations & Logistics": [
+      "Supply Chain Manager", "Logistics Coordinator", "Procurement Manager", "Warehouse Manager",
+      "Transportation Manager", "Inventory Analyst", "Customs Broker"
+    ],
+    "Construction & Real Estate": [
+      "Real Estate Agent", "Real Estate Broker", "Construction Manager", "Urban Planner",
+      "Property Manager", "Surveyor", "Estimator"
+    ],
+    "Hospitality & Tourism": [
+      "Hotel Manager", "Chef", "Restaurant Manager", "Travel Agent", "Flight Attendant",
+      "Tour Guide", "Event Coordinator"
+    ],
+    "Science & Research": [
+      "Biologist", "Chemist", "Physicist", "Astronomer", "Geologist", "Research Scientist",
+      "Laboratory Technician", "Meteorologist"
+    ],
+    "Public Service & Government": [
+      "Police Officer", "Firefighter", "Military Officer", "Social Worker", "Urban Planner",
+      "Diplomat", "Politician", "Postal Worker"
+    ],
+    "Agriculture & Environment": [
+      "Farmer", "Agricultural Engineer", "Environmental Scientist", "Forester", "Agronomist",
+      "Botanist", "Zoologist", "Marine Biologist"
+    ],
+    "Trades & Services": [
+      "Electrician", "Plumber", "Carpenter", "Welder", "Mechanic", "HVAC Technician",
+      "Machinist", "Hairdresser / Cosmetologist", "Tailor", "Locksmith"
     ]
   };
 
   const parsed = currentData?.parsed_resume;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 animate-slide-up">
       {/* Target Role Selector Banner */}
       <div className="glow-card p-6 flex flex-col sm:flex-row items-center justify-between gap-6 border-white/15 bg-gradient-to-r from-violet-950/40 via-[#101628]/80 to-cyan-950/40 shadow-2xl">
         <div className="flex items-center space-x-4">
