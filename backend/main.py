@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from .database import init_db
-from .routers import api
+from database import init_db
+from routers import api
 
 app = FastAPI(
     title="AI Resume Analyzer & Job Matcher API",

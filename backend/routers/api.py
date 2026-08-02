@@ -3,11 +3,11 @@ from fastapi import APIRouter, Depends, UploadFile, File, Form, HTTPException, s
 from sqlalchemy.orm import Session
 from typing import List, Optional
 
-from ..database import get_db
-from ..models import ResumeUpload, AnalysisResult
-from ..schemas import FullAnalysisResponse, HistoryItem
-from ..parser import extract_text_from_pdf, extract_text_from_docx, parse_resume, validate_is_resume
-from ..nlp_engine import calculate_ats_score, analyze_keywords_and_gaps, recommend_jobs, AI_FEEDBACK_BANK, generate_ai_feedback
+from database import get_db
+from models import ResumeUpload, AnalysisResult
+from schemas import FullAnalysisResponse, HistoryItem
+from parser import extract_text_from_pdf, extract_text_from_docx, parse_resume, validate_is_resume
+from nlp_engine import calculate_ats_score, analyze_keywords_and_gaps, recommend_jobs, AI_FEEDBACK_BANK, generate_ai_feedback
 
 router = APIRouter(prefix="/api", tags=["Analysis"])
 
