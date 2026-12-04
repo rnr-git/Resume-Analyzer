@@ -1,11 +1,12 @@
+🚀 AI Resume Analyzer & Job Matcher
 
-AI Resume Analyzer & Job Matcher
+An AI-powered web application that helps job seekers analyze their resumes, identify their skills, and discover relevant job opportunities through intelligent resume processing and Natural Language Processing (NLP).
 
-An AI-powered web application designed to help job seekers analyze their resumes, understand their skills, and find suitable job opportunities through intelligent resume processing and job matching.
+📌 Project Overview
 
-🚀 Project Overview
+The AI Resume Analyzer & Job Matcher is a full-stack application built using React and Python.
 
-The AI Resume Analyzer & Job Matcher is a full-stack application built with React and Python. It combines resume parsing, Natural Language Processing (NLP), and job-matching capabilities to help users better understand their resumes and identify relevant career opportunities.
+It combines resume parsing, NLP-based analysis, and job-matching capabilities to help candidates understand their resumes and identify suitable career opportunities.
 
 ✨ Key Features
 
@@ -14,26 +15,26 @@ The AI Resume Analyzer & Job Matcher is a full-stack application built with Reac
 - Upload and process resumes.
 - Extract relevant information from resumes.
 - Analyze resume content using NLP techniques.
-- Identify skills and important information from resume data.
+- Identify important skills and information.
 
 🎯 Job Matcher
 
 - Analyze resume information for job matching.
 - Compare candidate skills with job requirements.
-- Help identify relevant job opportunities.
-- Support better understanding of skill alignment.
+- Identify relevant job opportunities.
+- Understand skill alignment with job requirements.
 
 🛠️ Tech Stack
 
-Component| Technologies
-Frontend| React.js, Vite
-Styling| Tailwind CSS
-Backend| Python
-API| Python backend with routers
-NLP| Natural Language Processing
-Database| Database integration
+Technology| Purpose
+React.js| Frontend development
+Vite| Frontend build tool
+Tailwind CSS| UI styling
+Python| Backend development
+NLP| Resume text processing
+Database| Data storage
 
-📁 Project Structure
+📂 Project Structure
 
 Resume-Analyzer/
 │
@@ -51,37 +52,53 @@ Resume-Analyzer/
 ├── frontend/
 │   ├── public/
 │   ├── src/
+│   ├── .gitignore
 │   ├── index.html
 │   ├── package.json
+│   ├── package-lock.json
+│   ├── postcss.config.js
+│   ├── tailwind.config.js
 │   ├── vite.config.js
-│   └── tailwind.config.js
+│   └── README.md
 │
 └── README.md
 
 ⚙️ Installation & Setup
 
-1. Clone the repository
+1. Clone the Repository
 
 git clone https://github.com/rnr-git/Resume-Analyzer.git
 cd Resume-Analyzer
 
-2. Set up the backend
+2. Backend Setup
+
+Navigate to the backend directory:
 
 cd backend
 
-Create and activate a virtual environment:
+Create a virtual environment:
 
 python -m venv venv
 
-Install dependencies:
+Activate the virtual environment.
+
+Windows:
+
+venv\Scripts\activate
+
+Linux / macOS:
+
+source venv/bin/activate
+
+Install the required dependencies:
 
 pip install -r requirements.txt
 
-Start the backend using the application entry point and server command configured in "main.py".
+Start the backend using the server command configured for your application.
 
-3. Set up the frontend
+3. Frontend Setup
 
-Open another terminal:
+Open a new terminal and navigate to the frontend directory:
 
 cd frontend
 
@@ -93,32 +110,34 @@ Start the development server:
 
 npm run dev
 
-4. Access the application
+4. Access the Application
 
-Open the local frontend URL displayed by Vite in your browser.
+Open the local URL displayed in your terminal by Vite.
 
 🎯 Project Goals
 
 - Simplify resume analysis.
-- Use NLP to extract meaningful resume information.
-- Improve the understanding of candidate skills.
-- Help candidates identify relevant job opportunities.
-- Build a practical AI-powered career assistance tool.
+- Extract meaningful information from resumes.
+- Help candidates understand their skills.
+- Improve the job-search process.
+- Provide intelligent resume-to-job matching.
 
 🔮 Future Enhancements
 
 - AI-powered resume improvement suggestions.
-- Advanced job recommendation system.
+- Advanced job recommendations.
 - Resume scoring and optimization.
 - Skill gap analysis.
 - Support for additional resume formats.
-- Enhanced job matching algorithms.
+- Improved job-matching algorithms.
 
 👨‍💻 Author
 
 rnr-git
 
-GitHub: https://github.com/rnr-git
+"GitHub Profile" (https://github.com/rnr-git)
+
+"Project Repository" (https://github.com/rnr-git/Resume-Analyzer)
 
 ---
 
