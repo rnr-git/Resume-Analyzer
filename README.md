@@ -1,59 +1,91 @@
 🚀 AI Resume Analyzer & Job Matcher
 
-An AI-powered web application that helps users analyze their resumes, identify skills, and find suitable job opportunities using Natural Language Processing (NLP).
+An AI-powered web application that helps users analyze their resumes, extract skills, and find suitable job opportunities using Natural Language Processing (NLP).
 
 ✨ Features
 
-- Resume Analyzer: Upload and analyze resumes.
-- Information Extraction: Extract important details and skills from resumes.
-- NLP Analysis: Process resume content using Natural Language Processing.
-- Job Matcher: Match candidate skills with job requirements.
-- Job Recommendations: Identify relevant job opportunities.
+- 📄 Resume Analyzer – Upload and analyze resumes.
+- 🧠 Skill Extraction – Extract important skills and information.
+- 🎯 Job Matcher – Match resumes with relevant job requirements.
+- 🔍 NLP Processing – Process resume content intelligently.
 
-🛠️ Technologies Used
+🛠️ Tech Stack
 
-- React.js
-- Vite
-- Tailwind CSS
-- Python
-- Natural Language Processing (NLP)
-- Database
+- Frontend: React.js, Vite, Tailwind CSS
+- Backend: Python
+- Database: SQLite
+- NLP: Natural Language Processing
 
 📂 Project Structure
 
-- "backend/" – Python backend and API
-- "frontend/" – React frontend application
-- "README.md" – Project documentation
+Resume-Analyzer/
+│
+├── backend/
+│   ├── routers/
+│   ├── main.py
+│   ├── database.py
+│   ├── models.py
+│   ├── schemas.py
+│   ├── parser.py
+│   ├── nlp_engine.py
+│   └── requirements.txt
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   ├── package.json
+│   └── vite.config.js
+│
+└── README.md
 
-⚙️ Installation
+⚙️ Installation & Setup
 
-1. Clone the repository
+1. Clone the Repository
 
 git clone https://github.com/rnr-git/Resume-Analyzer.git
+cd Resume-Analyzer
 
-2. Install backend dependencies
+2. Backend Setup
 
 cd backend
+python -m venv venv
+
+Activate the virtual environment:
+
+Windows:
+
+venv\Scripts\activate
+
+Linux / macOS:
+
+source venv/bin/activate
+
+Install dependencies:
+
 pip install -r requirements.txt
 
-3. Install frontend dependencies
+Start the backend using the configured server command.
+
+3. Frontend Setup
 
 cd frontend
 npm install
-
-4. Start the frontend
-
 npm run dev
 
-Run the backend using its configured server command.
+🔮 Future Improvements
 
-🎯 Purpose
-
-To simplify resume analysis and help job seekers discover suitable career opportunities through AI-powered technologies.
+- Resume scoring
+- Skill gap analysis
+- AI-powered resume suggestions
+- Improved job recommendations
 
 👨‍💻 Author
 
-Naveen
+rnr-git
+
+"GitHub Profile" (https://github.com/rnr-git)
+
+"Project Repository" (https://github.com/rnr-git/Resume-Analyzer)
 
 ---
 
