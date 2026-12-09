@@ -44,23 +44,6 @@ export default function App() {
     }
   };
 
-  const loadSampleData = async () => {
-    setIsLoading(true);
-    setUploadError(null);
-    try {
-      const res = await axios.get(`${API_BASE}/api/sample`);
-      setAnalysisData(res.data);
-      setFilename(res.data?.filename || 'Alex_Smith_Resume.pdf');
-      setTargetRole(res.data?.keyword_suggestions?.job_role || 'Full Stack Developer');
-      handleTabChange('dashboard');
-    } catch (err) {
-      console.error('Could not load sample from backend:', err);
-      setUploadError('Could not connect to backend at ' + API_BASE + '. Please ensure the server is running.');
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
   const handleFileUpload = async (file, role) => {
     setIsLoading(true);
     setUploadError(null);
@@ -119,8 +102,6 @@ export default function App() {
           onRefresh={handleRefresh}
           hasData={Boolean(analysisData)}
           atsScore={analysisData?.ats_result?.ats_score}
-          onLoadSample={loadSampleData}
-          isLoading={isLoading}
         />
 
         <main className="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
@@ -132,7 +113,6 @@ export default function App() {
               targetRole={targetRole}
               setTargetRole={setTargetRole}
               uploadError={uploadError}
-              onLoadSample={loadSampleData}
             />
           ) : (
             <AnimatePresence mode="wait" custom={{ dir: tabDirection, reduced: prefersReduced }}>

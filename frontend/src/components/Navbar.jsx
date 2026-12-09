@@ -1,5 +1,5 @@
 import React from 'react';
-import { LayoutGrid, Briefcase, Layers, Lightbulb, RefreshCw, Play } from 'lucide-react';
+import { LayoutGrid, Briefcase, Layers, Lightbulb, RefreshCw } from 'lucide-react';
 import logo from '../assets/logo.png';
 import { Button, Tabs } from './ui';
 
@@ -9,8 +9,6 @@ export default function Navbar({
   onRefresh,
   hasData,
   atsScore,
-  onLoadSample,
-  isLoading,
 }) {
   const navItems = [
     { id: 'dashboard', label: 'Overview', icon: LayoutGrid, badge: hasData && atsScore != null ? Math.round(atsScore) : null },
@@ -64,17 +62,7 @@ export default function Navbar({
 
         {/* Right Controls */}
         <div className="flex items-center gap-3">
-          {!hasData ? (
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={onLoadSample}
-              disabled={isLoading}
-            >
-              <Play className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
-              <span className="hidden sm:inline">Sample Demo</span>
-            </Button>
-          ) : (
+          {hasData && (
             <Button
               variant="secondary"
               size="sm"

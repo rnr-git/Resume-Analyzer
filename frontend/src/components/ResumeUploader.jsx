@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { UploadCloud, FileCheck, Target, Sparkles, ArrowRight } from 'lucide-react';
+import { UploadCloud, FileCheck, Target, ArrowRight } from 'lucide-react';
 import { Button, Card, Chip, Alert, ProgressBar, Select } from './ui';
 
 const QUICK_ROLES = [
@@ -25,7 +25,6 @@ export default function ResumeUploader({
   targetRole,
   setTargetRole,
   uploadError,
-  onLoadSample,
 }) {
   const [dragActive, setDragActive] = useState(false);
   const [selectedFile, setSelectedFile] = useState(null);
@@ -314,17 +313,8 @@ export default function ResumeUploader({
           </div>
         </div>
 
-        {/* Primary Analyze CTA + Demo Button */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
-          <Button
-            variant="secondary"
-            onClick={onLoadSample}
-            className="w-full sm:w-auto"
-          >
-            <Sparkles className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
-            <span>Try Sample Resume</span>
-          </Button>
-
+        {/* Primary Analyze CTA */}
+        <div className="flex justify-end pt-2">
           <Button
             variant="primary"
             disabled={!selectedFile}
