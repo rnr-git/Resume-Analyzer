@@ -1,14 +1,23 @@
 import json
 import logging
+import math
 import os
 import re
 from collections import Counter
 from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import quote_plus
 
-import numpy as np
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics.pairwise import cosine_similarity
+try:
+    import numpy as np
+except ImportError:
+    np = None
+
+try:
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    from sklearn.metrics.pairwise import cosine_similarity
+except ImportError:
+    TfidfVectorizer = None
+    cosine_similarity = None
 
 from jobs_data import get_analyzed_jobs
 from parser import SKILL_TO_CATEGORY
@@ -29,7 +38,7 @@ with open(RESOURCES_JSON_PATH, "r", encoding="utf-8") as _f:
 # Lazy-loaded SentenceTransformer & cached job embeddings
 _EMBED_MODEL = None
 _EMBED_MODEL_LOAD_TRIED = False
-_JOB_EMBEDDINGS_CACHE: Dict[str, np.ndarray] = {}
+_JOB_EMBEDDINGS_CACHE: Dict[str, Any] = {}
 
 
 def _get_embed_model():
@@ -64,13 +73,30 @@ def _chunk_text(text: str, max_words: int = 160, overlap: int = 30) -> List[str]
     return chunks
 
 
+def _pure_python_cosine_sim(text_a: str, text_b: str) -> float:
+    """Lightweight pure-Python TF-weighted cosine similarity for serverless environments."""
+    tokens_a = re.findall(r"[a-z0-9+#.]{2,}", text_a.lower())
+    tokens_b = re.findall(r"[a-z0-9+#.]{2,}", text_b.lower())
+    if not tokens_a or not tokens_b:
+        return 0.0
+    counts_a = Counter(tokens_a)
+    counts_b = Counter(tokens_b)
+    common = set(counts_a.keys()) & set(counts_b.keys())
+    dot = sum(counts_a[t] * counts_b[t] for t in common)
+    norm_a = math.sqrt(sum(v * v for v in counts_a.values()))
+    norm_b = math.sqrt(sum(v * v for v in counts_b.values()))
+    if norm_a == 0 or norm_b == 0:
+        return 0.0
+    return max(0.0, min(1.0, dot / (norm_a * norm_b)))
+
+
 def _compute_semantic_similarity(resume_chunks: List[str], job_text: str, job_key: str) -> float:
     """
     Compute semantic similarity in [0.0, 1.0] between resume chunks and a job description.
-    Caches job embeddings when sentence-transformers is available; falls back to TF-IDF cosine similarity.
+    Caches job embeddings when sentence-transformers is available; falls back to TF-IDF / pure Python cosine similarity.
     """
     model = _get_embed_model()
-    if model is not None:
+    if model is not None and np is not None:
         if job_key not in _JOB_EMBEDDINGS_CACHE:
             _JOB_EMBEDDINGS_CACHE[job_key] = model.encode(job_text, normalize_embeddings=True)
         job_emb = _JOB_EMBEDDINGS_CACHE[job_key]
@@ -83,15 +109,17 @@ def _compute_semantic_similarity(resume_chunks: List[str], job_text: str, job_ke
         raw_sim = 0.7 * top_sim + 0.3 * avg_sim
         return max(0.0, min(1.0, raw_sim))
 
-    # TF-IDF fallback
     combined_resume = " ".join(resume_chunks)
-    vec = TfidfVectorizer(stop_words="english")
-    try:
-        mat = vec.fit_transform([combined_resume, job_text])
-        sim = float(cosine_similarity(mat[0:1], mat[1:2])[0][0])
-        return max(0.0, min(1.0, sim))
-    except Exception:
-        return 0.0
+    if TfidfVectorizer is not None and cosine_similarity is not None:
+        vec = TfidfVectorizer(stop_words="english")
+        try:
+            mat = vec.fit_transform([combined_resume, job_text])
+            sim = float(cosine_similarity(mat[0:1], mat[1:2])[0][0])
+            return max(0.0, min(1.0, sim))
+        except Exception:
+            pass
+
+    return _pure_python_cosine_sim(combined_resume, job_text)
 
 
 def _weighted_skill_overlap(user_skills: List[str], must_have: List[str], nice_to_have: List[str]) -> Tuple[float, List[str], List[str]]:

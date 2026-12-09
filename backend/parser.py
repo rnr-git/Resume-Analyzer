@@ -6,7 +6,17 @@ import re
 from typing import Any, Dict, List, Optional, Tuple
 
 import docx
-import pdfplumber
+
+try:
+    import pdfplumber
+except ImportError:
+    pdfplumber = None
+
+try:
+    from pypdf import PdfReader
+except ImportError:
+    PdfReader = None
+
 from PIL import Image
 
 try:
@@ -215,7 +225,7 @@ def extract_text_from_pdf(file_bytes: bytes) -> str:
     except Exception as e:
         logger.warning("PyMuPDF extraction failed, falling back to pdfplumber: %s", e)
 
-    if len(raw_text.strip()) < 40:
+    if len(raw_text.strip()) < 40 and pdfplumber is not None:
         try:
             with pdfplumber.open(io.BytesIO(file_bytes)) as pdf:
                 pages = [p.extract_text() or "" for p in pdf.pages]
@@ -224,6 +234,16 @@ def extract_text_from_pdf(file_bytes: bytes) -> str:
                     raw_text = fallback_text
         except Exception as e:
             logger.warning("pdfplumber extraction failed: %s", e)
+
+    if len(raw_text.strip()) < 40 and PdfReader is not None:
+        try:
+            reader = PdfReader(io.BytesIO(file_bytes))
+            pages = [p.extract_text() or "" for p in reader.pages]
+            fallback_text = "\n".join(pages)
+            if len(fallback_text.strip()) > len(raw_text.strip()):
+                raw_text = fallback_text
+        except Exception as e:
+            logger.warning("pypdf extraction failed: %s", e)
 
     if len(raw_text.strip()) < 40:
         ocr_text = _extract_ocr_from_pdf(file_bytes)
