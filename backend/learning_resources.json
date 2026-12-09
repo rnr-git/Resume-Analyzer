@@ -1,0 +1,406 @@
+{
+  "Python": [
+    {"platform": "Python Official Docs", "title": "The Python Tutorial", "url": "https://docs.python.org/3/tutorial/", "type": "docs", "cost": "free"},
+    {"platform": "CS50", "title": "CS50's Introduction to Programming with Python", "url": "https://cs50.harvard.edu/python/", "type": "course", "cost": "free"},
+    {"platform": "Exercism", "title": "Python Track Practice Exercises", "url": "https://exercism.org/tracks/python", "type": "practice", "cost": "free"}
+  ],
+  "JavaScript": [
+    {"platform": "MDN Web Docs", "title": "JavaScript Guide", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide", "type": "docs", "cost": "free"},
+    {"platform": "freeCodeCamp", "title": "JavaScript Algorithms and Data Structures", "url": "https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures-v8/", "type": "course", "cost": "free"},
+    {"platform": "The Odin Project", "title": "Full Stack JavaScript Path", "url": "https://www.theodinproject.com/paths/full-stack-javascript", "type": "course", "cost": "free"}
+  ],
+  "TypeScript": [
+    {"platform": "TypeScript Official Docs", "title": "TypeScript Handbook", "url": "https://www.typescriptlang.org/docs/handbook/intro.html", "type": "docs", "cost": "free"},
+    {"platform": "Roadmap.sh", "title": "TypeScript Developer Roadmap", "url": "https://roadmap.sh/typescript", "type": "docs", "cost": "free"},
+    {"platform": "Exercism", "title": "TypeScript Track", "url": "https://exercism.org/tracks/typescript", "type": "practice", "cost": "free"}
+  ],
+  "Java": [
+    {"platform": "Oracle Java Docs", "title": "The Java Tutorials", "url": "https://docs.oracle.com/javase/tutorial/", "type": "docs", "cost": "free"},
+    {"platform": "GeeksforGeeks", "title": "Java Programming Language", "url": "https://www.geeksforgeeks.org/java/", "type": "docs", "cost": "free"},
+    {"platform": "HackerRank", "title": "Java Practice Challenges", "url": "https://www.hackerrank.com/domains/java", "type": "practice", "cost": "free"}
+  ],
+  "C": [
+    {"platform": "W3Schools", "title": "C Programming Tutorial", "url": "https://www.w3schools.com/c/", "type": "docs", "cost": "free"},
+    {"platform": "GeeksforGeeks", "title": "C Programming Language", "url": "https://www.geeksforgeeks.org/c-programming-language/", "type": "docs", "cost": "free"},
+    {"platform": "HackerRank", "title": "C Practice Domain", "url": "https://www.hackerrank.com/domains/c", "type": "practice", "cost": "free"}
+  ],
+  "C++": [
+    {"platform": "learncpp.com", "title": "Learn C++ Comprehensive Guide", "url": "https://www.learncpp.com/", "type": "docs", "cost": "free"},
+    {"platform": "GeeksforGeeks", "title": "C++ Programming Language", "url": "https://www.geeksforgeeks.org/c-plus-plus/", "type": "docs", "cost": "free"},
+    {"platform": "HackerRank", "title": "C++ Practice Challenges", "url": "https://www.hackerrank.com/domains/cpp", "type": "practice", "cost": "free"}
+  ],
+  "C#": [
+    {"platform": "Microsoft Learn", "title": "C# Documentation & Tutorials", "url": "https://learn.microsoft.com/en-us/dotnet/csharp/", "type": "docs", "cost": "free"},
+    {"platform": "freeCodeCamp", "title": "Foundational C# with Microsoft", "url": "https://www.freecodecamp.org/learn/foundational-c-sharp-with-microsoft/", "type": "course", "cost": "free"}
+  ],
+  "Go": [
+    {"platform": "Go Official Docs", "title": "A Tour of Go", "url": "https://go.dev/tour/", "type": "practice", "cost": "free"},
+    {"platform": "Go Official Docs", "title": "Effective Go", "url": "https://go.dev/doc/effective_go", "type": "docs", "cost": "free"},
+    {"platform": "Exercism", "title": "Go Track", "url": "https://exercism.org/tracks/go", "type": "practice", "cost": "free"}
+  ],
+  "Rust": [
+    {"platform": "Rust Official Docs", "title": "The Rust Programming Language", "url": "https://doc.rust-lang.org/book/", "type": "docs", "cost": "free"},
+    {"platform": "Exercism", "title": "Rust Track", "url": "https://exercism.org/tracks/rust", "type": "practice", "cost": "free"}
+  ],
+  "Ruby": [
+    {"platform": "Ruby Official Docs", "title": "Ruby Documentation", "url": "https://www.ruby-lang.org/en/documentation/", "type": "docs", "cost": "free"},
+    {"platform": "The Odin Project", "title": "Full Stack Ruby on Rails", "url": "https://www.theodinproject.com/paths/full-stack-ruby-on-rails", "type": "course", "cost": "free"}
+  ],
+  "PHP": [
+    {"platform": "PHP Official Docs", "title": "PHP Manual", "url": "https://www.php.net/manual/en/", "type": "docs", "cost": "free"},
+    {"platform": "W3Schools", "title": "PHP Tutorial", "url": "https://www.w3schools.com/php/", "type": "docs", "cost": "free"}
+  ],
+  "Swift": [
+    {"platform": "Swift.org", "title": "The Swift Programming Language", "url": "https://docs.swift.org/swift-book/", "type": "docs", "cost": "free"},
+    {"platform": "Apple Developer", "title": "Develop in Swift Tutorials", "url": "https://developer.apple.com/tutorials/develop-in-swift", "type": "course", "cost": "free"}
+  ],
+  "Kotlin": [
+    {"platform": "Kotlin Official Docs", "title": "Kotlin Documentation", "url": "https://kotlinlang.org/docs/home.html", "type": "docs", "cost": "free"},
+    {"platform": "Android Developers", "title": "Android Basics with Compose", "url": "https://developer.android.com/courses/android-basics-compose/course", "type": "course", "cost": "free"}
+  ],
+  "Dart": [
+    {"platform": "Dart Official Docs", "title": "Dart Language Tour", "url": "https://dart.dev/language", "type": "docs", "cost": "free"},
+    {"platform": "Exercism", "title": "Dart Track", "url": "https://exercism.org/tracks/dart", "type": "practice", "cost": "free"}
+  ],
+  "R": [
+    {"platform": "RStudio / Posit", "title": "R for Data Science (2e)", "url": "https://r4ds.hadley.nz/", "type": "docs", "cost": "free"},
+    {"platform": "Coursera", "title": "R Programming Courses", "url": "https://www.coursera.org/search?query=R+programming", "type": "course", "cost": "paid"}
+  ],
+  "SQL": [
+    {"platform": "W3Schools", "title": "SQL Tutorial", "url": "https://www.w3schools.com/sql/", "type": "docs", "cost": "free"},
+    {"platform": "HackerRank", "title": "SQL Practice Challenges", "url": "https://www.hackerrank.com/domains/sql", "type": "practice", "cost": "free"},
+    {"platform": "Kaggle Learn", "title": "Intro to SQL", "url": "https://www.kaggle.com/learn/intro-to-sql", "type": "course", "cost": "free"}
+  ],
+  "HTML": [
+    {"platform": "MDN Web Docs", "title": "HTML: HyperText Markup Language", "url": "https://developer.mozilla.org/en-US/docs/Web/HTML", "type": "docs", "cost": "free"},
+    {"platform": "freeCodeCamp", "title": "Responsive Web Design", "url": "https://www.freecodecamp.org/learn/2022/responsive-web-design/", "type": "course", "cost": "free"}
+  ],
+  "CSS": [
+    {"platform": "MDN Web Docs", "title": "CSS: Cascading Style Sheets", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS", "type": "docs", "cost": "free"},
+    {"platform": "freeCodeCamp", "title": "Responsive Web Design", "url": "https://www.freecodecamp.org/learn/2022/responsive-web-design/", "type": "course", "cost": "free"}
+  ],
+  "Bash": [
+    {"platform": "GNU Bash Manual", "title": "Bash Reference Manual", "url": "https://www.gnu.org/software/bash/manual/bash.html", "type": "docs", "cost": "free"},
+    {"platform": "Exercism", "title": "Bash Track", "url": "https://exercism.org/tracks/bash", "type": "practice", "cost": "free"}
+  ],
+  "React": [
+    {"platform": "React Official Docs", "title": "Learn React", "url": "https://react.dev/learn", "type": "docs", "cost": "free"},
+    {"platform": "Roadmap.sh", "title": "React Developer Roadmap", "url": "https://roadmap.sh/react", "type": "docs", "cost": "free"},
+    {"platform": "freeCodeCamp", "title": "Front End Development Libraries", "url": "https://www.freecodecamp.org/learn/front-end-development-libraries/", "type": "course", "cost": "free"}
+  ],
+  "Next.js": [
+    {"platform": "Next.js Official Docs", "title": "Next.js Learn Course", "url": "https://nextjs.org/learn", "type": "course", "cost": "free"},
+    {"platform": "Next.js Official Docs", "title": "Next.js Documentation", "url": "https://nextjs.org/docs", "type": "docs", "cost": "free"}
+  ],
+  "Angular": [
+    {"platform": "Angular Official Docs", "title": "Angular Tutorials", "url": "https://angular.dev/tutorials", "type": "docs", "cost": "free"},
+    {"platform": "Roadmap.sh", "title": "Angular Developer Roadmap", "url": "https://roadmap.sh/angular", "type": "docs", "cost": "free"}
+  ],
+  "Vue.js": [
+    {"platform": "Vue.js Official Docs", "title": "Vue.js Guide", "url": "https://vuejs.org/guide/introduction.html", "type": "docs", "cost": "free"},
+    {"platform": "Roadmap.sh", "title": "Vue Developer Roadmap", "url": "https://roadmap.sh/vue", "type": "docs", "cost": "free"}
+  ],
+  "Redux": [
+    {"platform": "Redux Official Docs", "title": "Redux Essentials Tutorial", "url": "https://redux.js.org/tutorials/essentials/part-1-overview-concepts", "type": "docs", "cost": "free"},
+    {"platform": "freeCodeCamp", "title": "Front End Development Libraries", "url": "https://www.freecodecamp.org/learn/front-end-development-libraries/", "type": "course", "cost": "free"}
+  ],
+  "Tailwind CSS": [
+    {"platform": "Tailwind CSS Docs", "title": "Tailwind CSS Documentation", "url": "https://tailwindcss.com/docs", "type": "docs", "cost": "free"},
+    {"platform": "YouTube", "title": "Tailwind CSS Tutorials", "url": "https://www.youtube.com/results?search_query=tailwind+css+full+course", "type": "video", "cost": "free"}
+  ],
+  "Node.js": [
+    {"platform": "Node.js Official Docs", "title": "Node.js Learn Guides", "url": "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs", "type": "docs", "cost": "free"},
+    {"platform": "The Odin Project", "title": "NodeJS Course", "url": "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs", "type": "course", "cost": "free"},
+    {"platform": "Roadmap.sh", "title": "Node.js Roadmap", "url": "https://roadmap.sh/nodejs", "type": "docs", "cost": "free"}
+  ],
+  "Express": [
+    {"platform": "Express Official Docs", "title": "Express.js Guide", "url": "https://expressjs.com/en/starter/installing.html", "type": "docs", "cost": "free"},
+    {"platform": "MDN Web Docs", "title": "Express Web Framework (Node.js)", "url": "https://developer.mozilla.org/en-US/docs/Learn/Server-side/Express_Nodejs", "type": "course", "cost": "free"}
+  ],
+  "NestJS": [
+    {"platform": "NestJS Official Docs", "title": "NestJS Documentation", "url": "https://docs.nestjs.com/", "type": "docs", "cost": "free"},
+    {"platform": "Udemy", "title": "NestJS Courses", "url": "https://www.udemy.com/courses/search/?q=nestjs", "type": "course", "cost": "paid"}
+  ],
+  "Django": [
+    {"platform": "Django Official Docs", "title": "Writing Your First Django App", "url": "https://docs.djangoproject.com/en/stable/intro/tutorial01/", "type": "docs", "cost": "free"},
+    {"platform": "MDN Web Docs", "title": "Django Web Framework (Python)", "url": "https://developer.mozilla.org/en-US/docs/Learn/Server-side/Django", "type": "course", "cost": "free"}
+  ],
+  "Flask": [
+    {"platform": "Flask Official Docs", "title": "Flask Tutorial", "url": "https://flask.palletsprojects.com/en/stable/tutorial/", "type": "docs", "cost": "free"},
+    {"platform": "GeeksforGeeks", "title": "Flask Tutorial", "url": "https://www.geeksforgeeks.org/flask-tutorial/", "type": "docs", "cost": "free"}
+  ],
+  "FastAPI": [
+    {"platform": "FastAPI Official Docs", "title": "FastAPI Tutorial - User Guide", "url": "https://fastapi.tiangolo.com/tutorial/", "type": "docs", "cost": "free"},
+    {"platform": "YouTube", "title": "FastAPI Full Course", "url": "https://www.youtube.com/results?search_query=fastapi+full+course", "type": "video", "cost": "free"}
+  ],
+  "Spring Boot": [
+    {"platform": "Spring Official Guides", "title": "Building a RESTful Web Service", "url": "https://spring.io/guides/gs/rest-service", "type": "docs", "cost": "free"},
+    {"platform": "Roadmap.sh", "title": "Spring Boot Roadmap", "url": "https://roadmap.sh/spring-boot", "type": "docs", "cost": "free"}
+  ],
+  ".NET": [
+    {"platform": "Microsoft Learn", "title": ".NET Learning Path", "url": "https://learn.microsoft.com/en-us/dotnet/", "type": "docs", "cost": "free"},
+    {"platform": "Microsoft Learn", "title": "ASP.NET Core Documentation", "url": "https://learn.microsoft.com/en-us/aspnet/core/", "type": "docs", "cost": "free"}
+  ],
+  "React Native": [
+    {"platform": "React Native Docs", "title": "Getting Started with React Native", "url": "https://reactnative.dev/docs/getting-started", "type": "docs", "cost": "free"},
+    {"platform": "Roadmap.sh", "title": "React Native Roadmap", "url": "https://roadmap.sh/react-native", "type": "docs", "cost": "free"}
+  ],
+  "Flutter": [
+    {"platform": "Flutter Official Docs", "title": "Learn Flutter", "url": "https://docs.flutter.dev/get-started/learn-flutter", "type": "docs", "cost": "free"},
+    {"platform": "Roadmap.sh", "title": "Flutter Roadmap", "url": "https://roadmap.sh/flutter", "type": "docs", "cost": "free"}
+  ],
+  "GraphQL": [
+    {"platform": "GraphQL Official Docs", "title": "Introduction to GraphQL", "url": "https://graphql.org/learn/", "type": "docs", "cost": "free"},
+    {"platform": "Roadmap.sh", "title": "GraphQL Roadmap", "url": "https://roadmap.sh/graphql", "type": "docs", "cost": "free"}
+  ],
+  "REST API": [
+    {"platform": "MDN Web Docs", "title": "HTTP & Web APIs Overview", "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview", "type": "docs", "cost": "free"},
+    {"platform": "Postman Learning Center", "title": "API Fundamentals", "url": "https://learning.postman.com/docs/getting-started/overview/", "type": "docs", "cost": "free"}
+  ],
+  "Microservices": [
+    {"platform": "microservices.io", "title": "Microservice Architecture Patterns", "url": "https://microservices.io/patterns/index.html", "type": "docs", "cost": "free"},
+    {"platform": "Coursera", "title": "Microservices Courses", "url": "https://www.coursera.org/search?query=microservices", "type": "course", "cost": "paid"}
+  ],
+  "Streamlit": [
+    {"platform": "Streamlit Official Docs", "title": "Get Started with Streamlit", "url": "https://docs.streamlit.io/get-started", "type": "docs", "cost": "free"},
+    {"platform": "YouTube", "title": "Streamlit Python Tutorials", "url": "https://www.youtube.com/results?search_query=streamlit+python+tutorial", "type": "video", "cost": "free"}
+  ],
+  "PostgreSQL": [
+    {"platform": "PostgreSQL Official Docs", "title": "PostgreSQL Tutorial", "url": "https://www.postgresql.org/docs/current/tutorial.html", "type": "docs", "cost": "free"},
+    {"platform": "Roadmap.sh", "title": "PostgreSQL DBA Roadmap", "url": "https://roadmap.sh/postgresql-dba", "type": "docs", "cost": "free"}
+  ],
+  "MySQL": [
+    {"platform": "MySQL Official Docs", "title": "MySQL Tutorial", "url": "https://dev.mysql.com/doc/mysql-tutorial-excerpt/8.0/en/", "type": "docs", "cost": "free"},
+    {"platform": "W3Schools", "title": "MySQL Tutorial", "url": "https://www.w3schools.com/mysql/", "type": "docs", "cost": "free"}
+  ],
+  "SQLite": [
+    {"platform": "SQLite Official Docs", "title": "SQLite Documentation", "url": "https://www.sqlite.org/docs.html", "type": "docs", "cost": "free"},
+    {"platform": "W3Schools", "title": "SQLite & SQL Basics", "url": "https://www.w3schools.com/sql/", "type": "docs", "cost": "free"}
+  ],
+  "MongoDB": [
+    {"platform": "MongoDB University", "title": "Free MongoDB Courses", "url": "https://learn.mongodb.com/", "type": "course", "cost": "free"},
+    {"platform": "MongoDB Official Docs", "title": "MongoDB Manual", "url": "https://www.mongodb.com/docs/manual/", "type": "docs", "cost": "free"}
+  ],
+  "Redis": [
+    {"platform": "Redis University", "title": "Free Redis Courses", "url": "https://university.redis.io/", "type": "course", "cost": "free"},
+    {"platform": "Redis Official Docs", "title": "Redis Documentation", "url": "https://redis.io/docs/latest/", "type": "docs", "cost": "free"}
+  ],
+  "Elasticsearch": [
+    {"platform": "Elastic Docs", "title": "Elasticsearch Guide", "url": "https://www.elastic.co/guide/en/elasticsearch/reference/current/index.html", "type": "docs", "cost": "free"},
+    {"platform": "Udemy", "title": "Elasticsearch Courses", "url": "https://www.udemy.com/courses/search/?q=elasticsearch", "type": "course", "cost": "paid"}
+  ],
+  "DynamoDB": [
+    {"platform": "AWS Docs", "title": "Amazon DynamoDB Developer Guide", "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html", "type": "docs", "cost": "free"},
+    {"platform": "AWS Skill Builder", "title": "AWS Skill Builder", "url": "https://skillbuilder.aws/", "type": "course", "cost": "free"}
+  ],
+  "Firebase": [
+    {"platform": "Firebase Official Docs", "title": "Firebase Documentation", "url": "https://firebase.google.com/docs", "type": "docs", "cost": "free"},
+    {"platform": "YouTube", "title": "Firebase Fundamentals", "url": "https://www.youtube.com/results?search_query=firebase+tutorial", "type": "video", "cost": "free"}
+  ],
+  "Snowflake": [
+    {"platform": "Snowflake Docs", "title": "Snowflake Documentation", "url": "https://docs.snowflake.com/", "type": "docs", "cost": "free"},
+    {"platform": "Coursera", "title": "Snowflake Courses", "url": "https://www.coursera.org/search?query=snowflake", "type": "course", "cost": "paid"}
+  ],
+  "BigQuery": [
+    {"platform": "Google Cloud Docs", "title": "BigQuery Documentation", "url": "https://cloud.google.com/bigquery/docs", "type": "docs", "cost": "free"},
+    {"platform": "Kaggle Learn", "title": "Advanced SQL (BigQuery)", "url": "https://www.kaggle.com/learn/advanced-sql", "type": "course", "cost": "free"}
+  ],
+  "AWS": [
+    {"platform": "AWS Skill Builder", "title": "AWS Cloud Practitioner Essentials", "url": "https://skillbuilder.aws/", "type": "course", "cost": "free"},
+    {"platform": "AWS Official Docs", "title": "AWS Documentation", "url": "https://docs.aws.amazon.com/", "type": "docs", "cost": "free"},
+    {"platform": "Roadmap.sh", "title": "AWS Roadmap", "url": "https://roadmap.sh/aws", "type": "docs", "cost": "free"}
+  ],
+  "Azure": [
+    {"platform": "Microsoft Learn", "title": "Azure Fundamentals Learning Path", "url": "https://learn.microsoft.com/en-us/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/", "type": "course", "cost": "free"},
+    {"platform": "Microsoft Learn", "title": "Azure Documentation", "url": "https://learn.microsoft.com/en-us/azure/", "type": "docs", "cost": "free"}
+  ],
+  "GCP": [
+    {"platform": "Google Cloud Skills Boost", "title": "Google Cloud Training", "url": "https://www.cloudskillsboost.google/", "type": "course", "cost": "free"},
+    {"platform": "Google Cloud Docs", "title": "Google Cloud Documentation", "url": "https://cloud.google.com/docs", "type": "docs", "cost": "free"}
+  ],
+  "Docker": [
+    {"platform": "Docker Official Docs", "title": "Docker Get Started Guide", "url": "https://docs.docker.com/get-started/", "type": "docs", "cost": "free"},
+    {"platform": "Roadmap.sh", "title": "Docker Roadmap", "url": "https://roadmap.sh/docker", "type": "docs", "cost": "free"},
+    {"platform": "YouTube", "title": "Docker Full Course", "url": "https://www.youtube.com/results?search_query=docker+full+course", "type": "video", "cost": "free"}
+  ],
+  "Kubernetes": [
+    {"platform": "Kubernetes Official Docs", "title": "Learn Kubernetes Basics", "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/", "type": "docs", "cost": "free"},
+    {"platform": "Roadmap.sh", "title": "Kubernetes Roadmap", "url": "https://roadmap.sh/kubernetes", "type": "docs", "cost": "free"},
+    {"platform": "Coursera", "title": "Kubernetes Courses", "url": "https://www.coursera.org/search?query=kubernetes", "type": "course", "cost": "paid"}
+  ],
+  "CI/CD": [
+    {"platform": "GitHub Docs", "title": "Understanding GitHub Actions", "url": "https://docs.github.com/en/actions/learn-github-actions/understanding-github-actions", "type": "docs", "cost": "free"},
+    {"platform": "Roadmap.sh", "title": "DevOps Roadmap", "url": "https://roadmap.sh/devops", "type": "docs", "cost": "free"}
+  ],
+  "GitHub Actions": [
+    {"platform": "GitHub Docs", "title": "GitHub Actions Documentation", "url": "https://docs.github.com/en/actions", "type": "docs", "cost": "free"},
+    {"platform": "YouTube", "title": "GitHub Actions CI/CD Tutorial", "url": "https://www.youtube.com/results?search_query=github+actions+tutorial", "type": "video", "cost": "free"}
+  ],
+  "Jenkins": [
+    {"platform": "Jenkins Official Docs", "title": "Jenkins User Handbook", "url": "https://www.jenkins.io/doc/", "type": "docs", "cost": "free"},
+    {"platform": "Udemy", "title": "Jenkins CI/CD Courses", "url": "https://www.udemy.com/courses/search/?q=jenkins", "type": "course", "cost": "paid"}
+  ],
+  "Terraform": [
+    {"platform": "HashiCorp Developer", "title": "Terraform Tutorials", "url": "https://developer.hashicorp.com/terraform/tutorials", "type": "docs", "cost": "free"},
+    {"platform": "Roadmap.sh", "title": "Terraform Roadmap", "url": "https://roadmap.sh/terraform", "type": "docs", "cost": "free"}
+  ],
+  "Ansible": [
+    {"platform": "Ansible Official Docs", "title": "Getting Started with Ansible", "url": "https://docs.ansible.com/ansible/latest/getting_started/index.html", "type": "docs", "cost": "free"},
+    {"platform": "YouTube", "title": "Ansible Full Course", "url": "https://www.youtube.com/results?search_query=ansible+full+course", "type": "video", "cost": "free"}
+  ],
+  "Linux": [
+    {"platform": "Linux Journey", "title": "Linux Journey Interactive Guide", "url": "https://linuxjourney.com/", "type": "course", "cost": "free"},
+    {"platform": "Roadmap.sh", "title": "Linux Roadmap", "url": "https://roadmap.sh/linux", "type": "docs", "cost": "free"}
+  ],
+  "Nginx": [
+    {"platform": "NGINX Official Docs", "title": "NGINX Documentation", "url": "https://nginx.org/en/docs/", "type": "docs", "cost": "free"},
+    {"platform": "YouTube", "title": "Nginx Crash Course", "url": "https://www.youtube.com/results?search_query=nginx+crash+course", "type": "video", "cost": "free"}
+  ],
+  "Prometheus": [
+    {"platform": "Prometheus Official Docs", "title": "Getting Started with Prometheus", "url": "https://prometheus.io/docs/prometheus/latest/getting_started/", "type": "docs", "cost": "free"},
+    {"platform": "YouTube", "title": "Prometheus Monitoring Tutorial", "url": "https://www.youtube.com/results?search_query=prometheus+monitoring+tutorial", "type": "video", "cost": "free"}
+  ],
+  "Grafana": [
+    {"platform": "Grafana Official Docs", "title": "Grafana Fundamentals", "url": "https://grafana.com/tutorials/grafana-fundamentals/", "type": "course", "cost": "free"},
+    {"platform": "Grafana Official Docs", "title": "Grafana Documentation", "url": "https://grafana.com/docs/grafana/latest/", "type": "docs", "cost": "free"}
+  ],
+  "Apache Kafka": [
+    {"platform": "Apache Kafka Docs", "title": "Kafka Quickstart & Documentation", "url": "https://kafka.apache.org/quickstart", "type": "docs", "cost": "free"},
+    {"platform": "Confluent Developer", "title": "Apache Kafka 101", "url": "https://developer.confluent.io/courses/apache-kafka/events/", "type": "course", "cost": "free"}
+  ],
+  "Apache Airflow": [
+    {"platform": "Apache Airflow Docs", "title": "Airflow Tutorial", "url": "https://airflow.apache.org/docs/apache-airflow/stable/tutorial/index.html", "type": "docs", "cost": "free"},
+    {"platform": "YouTube", "title": "Apache Airflow Tutorial", "url": "https://www.youtube.com/results?search_query=apache+airflow+tutorial", "type": "video", "cost": "free"}
+  ],
+  "Apache Spark": [
+    {"platform": "Apache Spark Docs", "title": "Spark Quick Start", "url": "https://spark.apache.org/docs/latest/quick-start.html", "type": "docs", "cost": "free"},
+    {"platform": "Databricks", "title": "PySpark Overview", "url": "https://spark.apache.org/docs/latest/api/python/getting_started/index.html", "type": "docs", "cost": "free"}
+  ],
+  "Machine Learning": [
+    {"platform": "Kaggle Learn", "title": "Intro to Machine Learning", "url": "https://www.kaggle.com/learn/intro-to-machine-learning", "type": "course", "cost": "free"},
+    {"platform": "Coursera", "title": "Machine Learning Specialization (Andrew Ng)", "url": "https://www.coursera.org/specializations/machine-learning-introduction", "type": "course", "cost": "paid"},
+    {"platform": "Google", "title": "Machine Learning Crash Course", "url": "https://developers.google.com/machine-learning/crash-course", "type": "course", "cost": "free"}
+  ],
+  "Deep Learning": [
+    {"platform": "Kaggle Learn", "title": "Intro to Deep Learning", "url": "https://www.kaggle.com/learn/intro-to-deep-learning", "type": "course", "cost": "free"},
+    {"platform": "fast.ai", "title": "Practical Deep Learning for Coders", "url": "https://course.fast.ai/", "type": "course", "cost": "free"},
+    {"platform": "Coursera", "title": "Deep Learning Specialization", "url": "https://www.coursera.org/specializations/deep-learning", "type": "course", "cost": "paid"}
+  ],
+  "NLP": [
+    {"platform": "Hugging Face", "title": "Hugging Face NLP Course", "url": "https://huggingface.co/learn/nlp-course/chapter1/1", "type": "course", "cost": "free"},
+    {"platform": "NPTEL", "title": "Natural Language Processing", "url": "https://nptel.ac.in/courses/106105158", "type": "course", "cost": "free"}
+  ],
+  "Computer Vision": [
+    {"platform": "Kaggle Learn", "title": "Computer Vision", "url": "https://www.kaggle.com/learn/computer-vision", "type": "course", "cost": "free"},
+    {"platform": "OpenCV Docs", "title": "OpenCV-Python Tutorials", "url": "https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html", "type": "docs", "cost": "free"}
+  ],
+  "TensorFlow": [
+    {"platform": "TensorFlow Official Docs", "title": "TensorFlow Tutorials", "url": "https://www.tensorflow.org/tutorials", "type": "docs", "cost": "free"},
+    {"platform": "Coursera", "title": "DeepLearning.AI TensorFlow Developer", "url": "https://www.coursera.org/professional-certificates/tensorflow-in-practice", "type": "course", "cost": "paid"}
+  ],
+  "PyTorch": [
+    {"platform": "PyTorch Official Docs", "title": "Learn the Basics", "url": "https://pytorch.org/tutorials/beginner/basics/intro.html", "type": "docs", "cost": "free"},
+    {"platform": "YouTube", "title": "PyTorch for Deep Learning", "url": "https://www.youtube.com/results?search_query=pytorch+full+course", "type": "video", "cost": "free"}
+  ],
+  "scikit-learn": [
+    {"platform": "scikit-learn Docs", "title": "Getting Started & User Guide", "url": "https://scikit-learn.org/stable/getting_started.html", "type": "docs", "cost": "free"},
+    {"platform": "Kaggle Learn", "title": "Intermediate Machine Learning", "url": "https://www.kaggle.com/learn/intermediate-machine-learning", "type": "course", "cost": "free"}
+  ],
+  "Pandas": [
+    {"platform": "Kaggle Learn", "title": "Pandas Course", "url": "https://www.kaggle.com/learn/pandas", "type": "course", "cost": "free"},
+    {"platform": "Pandas Official Docs", "title": "10 Minutes to Pandas", "url": "https://pandas.pydata.org/docs/user_guide/10min.html", "type": "docs", "cost": "free"}
+  ],
+  "NumPy": [
+    {"platform": "NumPy Official Docs", "title": "NumPy Quickstart", "url": "https://numpy.org/doc/stable/user/quickstart.html", "type": "docs", "cost": "free"},
+    {"platform": "W3Schools", "title": "NumPy Tutorial", "url": "https://www.w3schools.com/python/numpy/default.asp", "type": "docs", "cost": "free"}
+  ],
+  "OpenCV": [
+    {"platform": "OpenCV Docs", "title": "OpenCV-Python Tutorials", "url": "https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html", "type": "docs", "cost": "free"},
+    {"platform": "freeCodeCamp", "title": "OpenCV Course", "url": "https://www.youtube.com/results?search_query=freecodecamp+opencv+course", "type": "video", "cost": "free"}
+  ],
+  "Hugging Face": [
+    {"platform": "Hugging Face", "title": "Hugging Face NLP & LLM Course", "url": "https://huggingface.co/learn/nlp-course/chapter1/1", "type": "course", "cost": "free"},
+    {"platform": "Hugging Face Docs", "title": "Transformers Documentation", "url": "https://huggingface.co/docs/transformers/index", "type": "docs", "cost": "free"}
+  ],
+  "LangChain": [
+    {"platform": "LangChain Official Docs", "title": "LangChain Tutorials", "url": "https://python.langchain.com/docs/tutorials/", "type": "docs", "cost": "free"},
+    {"platform": "DeepLearning.AI", "title": "LangChain Short Courses", "url": "https://www.deeplearning.ai/short-courses/", "type": "course", "cost": "free"}
+  ],
+  "LLMs": [
+    {"platform": "Hugging Face", "title": "Hugging Face LLM Course", "url": "https://huggingface.co/learn/llm-course/chapter1/1", "type": "course", "cost": "free"},
+    {"platform": "DeepLearning.AI", "title": "Generative AI Short Courses", "url": "https://www.deeplearning.ai/short-courses/", "type": "course", "cost": "free"}
+  ],
+  "Data Analysis": [
+    {"platform": "freeCodeCamp", "title": "Data Analysis with Python", "url": "https://www.freecodecamp.org/learn/data-analysis-with-python/", "type": "course", "cost": "free"},
+    {"platform": "Kaggle Learn", "title": "Data Visualization", "url": "https://www.kaggle.com/learn/data-visualization", "type": "course", "cost": "free"}
+  ],
+  "Data Visualization": [
+    {"platform": "Kaggle Learn", "title": "Data Visualization", "url": "https://www.kaggle.com/learn/data-visualization", "type": "course", "cost": "free"},
+    {"platform": "Matplotlib Docs", "title": "Matplotlib Tutorials", "url": "https://matplotlib.org/stable/tutorials/index.html", "type": "docs", "cost": "free"}
+  ],
+  "Tableau": [
+    {"platform": "Tableau Official", "title": "Tableau Free Training Videos", "url": "https://www.tableau.com/learn/training", "type": "video", "cost": "free"},
+    {"platform": "Coursera", "title": "Tableau Courses", "url": "https://www.coursera.org/search?query=tableau", "type": "course", "cost": "paid"}
+  ],
+  "Power BI": [
+    {"platform": "Microsoft Learn", "title": "Get Started with Power BI", "url": "https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-overview", "type": "docs", "cost": "free"},
+    {"platform": "Microsoft Learn", "title": "Power BI Learning Paths", "url": "https://learn.microsoft.com/en-us/training/powerplatform/power-bi", "type": "course", "cost": "free"}
+  ],
+  "Git": [
+    {"platform": "Git Official Book", "title": "Pro Git Book", "url": "https://git-scm.com/book/en/v2", "type": "docs", "cost": "free"},
+    {"platform": "Learn Git Branching", "title": "Interactive Git Tutorial", "url": "https://learngitbranching.js.org/", "type": "practice", "cost": "free"}
+  ],
+  "GitHub": [
+    {"platform": "GitHub Skills", "title": "Interactive GitHub Courses", "url": "https://skills.github.com/", "type": "practice", "cost": "free"},
+    {"platform": "GitHub Docs", "title": "Get Started with GitHub", "url": "https://docs.github.com/en/get-started", "type": "docs", "cost": "free"}
+  ],
+  "Figma": [
+    {"platform": "Figma Help Center", "title": "Figma Design for Beginners", "url": "https://help.figma.com/hc/en-us/sections/4405269443991-Figma-for-beginners", "type": "course", "cost": "free"},
+    {"platform": "YouTube", "title": "Figma UI/UX Design Course", "url": "https://www.youtube.com/results?search_query=figma+ui+ux+full+course", "type": "video", "cost": "free"}
+  ],
+  "Selenium": [
+    {"platform": "Selenium Official Docs", "title": "Selenium Documentation", "url": "https://www.selenium.dev/documentation/", "type": "docs", "cost": "free"},
+    {"platform": "GeeksforGeeks", "title": "Selenium Tutorial", "url": "https://www.geeksforgeeks.org/selenium-python-tutorial/", "type": "docs", "cost": "free"}
+  ],
+  "Cypress": [
+    {"platform": "Cypress Official Docs", "title": "Cypress Guides", "url": "https://docs.cypress.io/app/get-started/why-cypress", "type": "docs", "cost": "free"},
+    {"platform": "YouTube", "title": "Cypress End-to-End Testing", "url": "https://www.youtube.com/results?search_query=cypress+testing+tutorial", "type": "video", "cost": "free"}
+  ],
+  "Playwright": [
+    {"platform": "Playwright Official Docs", "title": "Playwright Getting Started", "url": "https://playwright.dev/docs/intro", "type": "docs", "cost": "free"},
+    {"platform": "YouTube", "title": "Playwright Testing Tutorial", "url": "https://www.youtube.com/results?search_query=playwright+testing+tutorial", "type": "video", "cost": "free"}
+  ],
+  "Jest": [
+    {"platform": "Jest Official Docs", "title": "Getting Started with Jest", "url": "https://jestjs.io/docs/getting-started", "type": "docs", "cost": "free"},
+    {"platform": "The Odin Project", "title": "Testing JavaScript", "url": "https://www.theodinproject.com/lessons/node-path-javascript-testing-basics", "type": "course", "cost": "free"}
+  ],
+  "PyTest": [
+    {"platform": "PyTest Official Docs", "title": "PyTest Get Started", "url": "https://docs.pytest.org/en/stable/getting-started.html", "type": "docs", "cost": "free"},
+    {"platform": "YouTube", "title": "PyTest Tutorial", "url": "https://www.youtube.com/results?search_query=pytest+tutorial", "type": "video", "cost": "free"}
+  ],
+  "System Design": [
+    {"platform": "Roadmap.sh", "title": "System Design Roadmap", "url": "https://roadmap.sh/system-design", "type": "docs", "cost": "free"},
+    {"platform": "GitHub", "title": "System Design Primer", "url": "https://github.com/donnemartin/system-design-primer", "type": "docs", "cost": "free"}
+  ],
+  "Data Structures": [
+    {"platform": "GeeksforGeeks", "title": "Data Structures Tutorial", "url": "https://www.geeksforgeeks.org/data-structures/", "type": "docs", "cost": "free"},
+    {"platform": "LeetCode", "title": "LeetCode Study Plans", "url": "https://leetcode.com/studyplan/", "type": "practice", "cost": "free"},
+    {"platform": "Roadmap.sh", "title": "DSA Roadmap", "url": "https://roadmap.sh/datastructures-and-algorithms", "type": "docs", "cost": "free"}
+  ],
+  "Algorithms": [
+    {"platform": "GeeksforGeeks", "title": "Algorithms Tutorial", "url": "https://www.geeksforgeeks.org/fundamentals-of-algorithms/", "type": "docs", "cost": "free"},
+    {"platform": "LeetCode", "title": "Algorithms Problem Set", "url": "https://leetcode.com/problemset/algorithms/", "type": "practice", "cost": "free"}
+  ],
+  "Agile": [
+    {"platform": "Atlassian Agile Coach", "title": "What is Agile?", "url": "https://www.atlassian.com/agile", "type": "docs", "cost": "free"},
+    {"platform": "Coursera", "title": "Agile Project Management", "url": "https://www.coursera.org/search?query=agile", "type": "course", "cost": "paid"}
+  ],
+  "Scrum": [
+    {"platform": "Scrum.org", "title": "The Scrum Guide", "url": "https://scrumguides.org/scrum-guide.html", "type": "docs", "cost": "free"},
+    {"platform": "Atlassian Agile Coach", "title": "Scrum Methodology", "url": "https://www.atlassian.com/agile/scrum", "type": "docs", "cost": "free"}
+  ],
+  "Jira": [
+    {"platform": "Atlassian University", "title": "Jira Fundamentals", "url": "https://university.atlassian.com/student/catalog/list?category_ids=21740", "type": "course", "cost": "free"},
+    {"platform": "Atlassian Docs", "title": "Jira Software Documentation", "url": "https://support.atlassian.com/jira-software-cloud/", "type": "docs", "cost": "free"}
+  ]
+}

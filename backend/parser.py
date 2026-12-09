@@ -1,212 +1,447 @@
-import re
 import io
-import pdfplumber
-import PyPDF2
-import docx
-from typing import List, Dict, Any, Optional
+import json
+import logging
+import os
+import re
+from typing import Any, Dict, List, Optional, Tuple
 
-COMMON_SKILLS = [
-    # Languages
-    "Python", "Java", "C++", "C#", "C", "JavaScript", "TypeScript", "Go", "Golang", "Rust", "Ruby", "PHP", "Swift", "Kotlin", "Dart", "R", "Scala", "Perl", "Shell", "Bash", "PowerShell", "SQL", "HTML", "CSS",
-    # Frontend
-    "React", "Angular", "Vue.js", "Next.js", "Nuxt.js", "Svelte", "Redux", "Tailwind CSS", "Bootstrap", "Material-UI", "jQuery", "HTML5", "CSS3", "SASS", "LESS",
-    # Backend & Frameworks
-    "Node.js", "Express", "Express.js", "Django", "Flask", "FastAPI", "Spring", "Spring Boot", "ASP.NET", ".NET", "Laravel", "Ruby on Rails", "NestJS", "GraphQL", "REST API", "RESTful APIs", "Microservices", "gRPC",
-    # Databases
-    "PostgreSQL", "MySQL", "MongoDB", "SQLite", "Redis", "Oracle", "MariaDB", "Cassandra", "DynamoDB", "Elasticsearch", "Firebase", "Supabase", "Neo4j", "Cosmos DB",
-    # Cloud & DevOps
-    "AWS", "Amazon Web Services", "Azure", "GCP", "Google Cloud Platform", "Docker", "Kubernetes", "Git", "GitHub", "GitLab", "Bitbucket", "CI/CD", "Jenkins", "GitHub Actions", "Terraform", "Ansible", "Linux", "Unix", "Nginx", "Apache", "Prometheus", "Grafana",
-    # AI / ML / Data
-    "Machine Learning", "Deep Learning", "Artificial Intelligence", "NLP", "Natural Language Processing", "TensorFlow", "PyTorch", "scikit-learn", "Keras", "Pandas", "NumPy", "SciPy", "Matplotlib", "Seaborn", "Data Analysis", "Data Science", "Computer Vision", "LLM", "Generative AI", "Hugging Face", "OpenAI", "LangChain", "Spark", "Apache Spark", "Hadoop", "Kafka", "Airflow", "Snowflake", "BigQuery", "Tableau", "Power BI", "Excel",
-    # Concepts & Methodologies
-    "Agile", "Scrum", "Kanban", "Jira", "System Design", "Object-Oriented Programming", "OOP", "Data Structures", "Algorithms", "TDD", "Unit Testing", "Jest", "PyTest", "Mocha", "Cypress", "Selenium", "Postman", "Figma"
-]
+import docx
+import pdfplumber
+from PIL import Image
+
+try:
+    import fitz  # PyMuPDF
+except ImportError:
+    fitz = None
+
+try:
+    import pytesseract
+except ImportError:
+    pytesseract = None
+
+logger = logging.getLogger("resume_analyzer.parser")
+if not logger.handlers:
+    handler = logging.StreamHandler()
+    handler.setFormatter(logging.Formatter("%(asctime)s [%(levelname)s] %(name)s: %(message)s"))
+    logger.addHandler(handler)
+logger.setLevel(logging.DEBUG)
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+SKILLS_JSON_PATH = os.path.join(BASE_DIR, "skills.json")
+
+
+def load_skills_dictionary() -> Tuple[Dict[str, Dict[str, List[str]]], Dict[str, str], Dict[str, str]]:
+    """
+    Load skills.json and return:
+    - categorized_skills: {category: {canonical_name: [aliases]}}
+    - alias_to_canonical: {lowercase_alias: canonical_name}
+    - skill_to_category: {canonical_name: category}
+    """
+    with open(SKILLS_JSON_PATH, "r", encoding="utf-8") as f:
+        data = json.load(f)
+
+    alias_to_canonical: Dict[str, str] = {}
+    skill_to_category: Dict[str, str] = {}
+
+    for category, skills_map in data.items():
+        for canonical, aliases in skills_map.items():
+            skill_to_category[canonical] = category
+            alias_to_canonical[canonical.lower()] = canonical
+            for alias in aliases:
+                alias_to_canonical[alias.lower()] = canonical
+
+    return data, alias_to_canonical, skill_to_category
+
+
+CATEGORIZED_SKILLS, ALIAS_TO_CANONICAL, SKILL_TO_CATEGORY = load_skills_dictionary()
+
+
+def _build_skill_patterns() -> List[Tuple[str, re.Pattern]]:
+    """
+    Compile word-boundary-safe patterns for every alias, sorted longest-first
+    so multi-word or longer tokens (e.g. JavaScript, Spring Boot, C++) are matched cleanly.
+    """
+    patterns: List[Tuple[str, re.Pattern]] = []
+    # Sort aliases by length descending
+    sorted_aliases = sorted(ALIAS_TO_CANONICAL.keys(), key=len, reverse=True)
+    for alias in sorted_aliases:
+        canonical = ALIAS_TO_CANONICAL[alias]
+        # Special handling for very short / symbol-heavy skills
+        escaped = re.escape(alias)
+        # Use non-alphanumeric boundaries so "Java" never matches "JavaScript",
+        # "C" never matches "CSS"/"CI/CD", "R" never matches "React", "Go" never matches "Google".
+        pattern = re.compile(r"(?<![A-Za-z0-9_+#.])" + escaped + r"(?![A-Za-z0-9_+#])", re.IGNORECASE)
+        patterns.append((canonical, pattern))
+    return patterns
+
+
+SKILL_PATTERNS = _build_skill_patterns()
+
+
+def clean_extracted_text(text: str) -> str:
+    """
+    Clean raw extracted text:
+    - Remove junk/control characters and normalize unicode bullets
+    - Fix hyphenated line-breaks and broken lines
+    - Preserve section breaks and clean bullet structure
+    """
+    if not text:
+        return ""
+
+    # Remove null bytes and non-printable control chars (except \n and \t)
+    text = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]", " ", text)
+    # Normalize unicode dashes/spaces
+    text = text.replace("\u00a0", " ").replace("\u200b", "").replace("\ufeff", "")
+    text = text.replace("\u2013", "-").replace("\u2014", "-").replace("\u2212", "-")
+    # Fix hyphenated words split across lines (e.g. "develop-\nment" -> "development")
+    text = re.sub(r"([A-Za-z])-\s*\n\s*([A-Za-z])", r"\1\2", text)
+    # Normalize bullet symbols at start of lines or inline
+    bullet_chars = r"[•·▪‣◦●■□◆◇➢➣➤►]"
+    text = re.sub(rf"^\s*{bullet_chars}\s*", "- ", text, flags=re.MULTILINE)
+    text = re.sub(rf"\s*{bullet_chars}\s*", " - ", text)
+
+    lines = []
+    for raw_line in text.splitlines():
+        cleaned = re.sub(r"[ \t]+", " ", raw_line).strip()
+        if cleaned:
+            lines.append(cleaned)
+
+    # Rejoin broken lines inside paragraphs where a line ends mid-sentence (lowercase/comma)
+    # and the next line isn't a bullet or section heading
+    merged_lines: List[str] = []
+    for line in lines:
+        if (
+            merged_lines
+            and not line.startswith("-")
+            and not re.match(r"^[A-Z][A-Z\s/&]{2,}$", line)
+            and re.search(r"[,a-z]$", merged_lines[-1])
+            and re.match(r"^[a-z(]", line)
+            and len(merged_lines[-1]) < 110
+        ):
+            merged_lines[-1] = merged_lines[-1] + " " + line
+        else:
+            merged_lines.append(line)
+
+    result = "\n".join(merged_lines)
+    return result.strip()
+
+
+def _extract_pdf_pymupdf_reading_order(file_bytes: bytes) -> str:
+    """
+    Extract text from PDF using PyMuPDF block coordinates,
+    handling single-column and two-column layouts in natural reading order.
+    """
+    if fitz is None:
+        return ""
+
+    pages_text: List[str] = []
+    with fitz.open(stream=file_bytes, filetype="pdf") as doc:
+        for page in doc:
+            page_width = page.rect.width
+            blocks = page.get_text("blocks")
+            # Filter text blocks (type == 0)
+            text_blocks = [b for b in blocks if len(b) >= 5 and b[6] == 0 and str(b[4]).strip()]
+            if not text_blocks:
+                continue
+
+            # Detect 2-column layout: if significant blocks exist purely on left half and right half
+            mid_x = page_width * 0.48
+            left_blocks = [b for b in text_blocks if b[2] <= page_width * 0.54]
+            right_blocks = [b for b in text_blocks if b[0] >= page_width * 0.46]
+            full_width_blocks = [b for b in text_blocks if b[0] < page_width * 0.35 and b[2] > page_width * 0.65]
+
+            is_two_col = len(left_blocks) >= 3 and len(right_blocks) >= 3 and len(full_width_blocks) <= 3
+
+            if is_two_col:
+                # Top full-width header blocks first, then left column top-down, then right column top-down
+                header_y = max((b[3] for b in full_width_blocks if b[1] < page.rect.height * 0.25), default=0)
+                top_blocks = sorted([b for b in text_blocks if b[1] < header_y], key=lambda b: (round(b[1], 1), b[0]))
+                rem_left = sorted([b for b in left_blocks if b[1] >= header_y], key=lambda b: (round(b[1], 1), b[0]))
+                rem_right = sorted([b for b in right_blocks if b[1] >= header_y and b not in rem_left], key=lambda b: (round(b[1], 1), b[0]))
+                ordered = top_blocks + rem_left + rem_right
+            else:
+                ordered = sorted(text_blocks, key=lambda b: (round(b[1] / 6) * 6, b[0]))
+
+            page_str = "\n".join(str(b[4]).strip() for b in ordered)
+            pages_text.append(page_str)
+
+    return "\n\n".join(pages_text)
+
+
+def _extract_ocr_from_pdf(file_bytes: bytes) -> str:
+    """Render PDF pages with PyMuPDF and run pytesseract OCR for scanned PDFs."""
+    if fitz is None or pytesseract is None:
+        return ""
+
+    ocr_pages: List[str] = []
+    try:
+        with fitz.open(stream=file_bytes, filetype="pdf") as doc:
+            for page in doc:
+                pix = page.get_pixmap(dpi=220)
+                img = Image.open(io.BytesIO(pix.tobytes("png")))
+                page_text = pytesseract.image_to_string(img)
+                if page_text and page_text.strip():
+                    ocr_pages.append(page_text)
+    except Exception as e:
+        logger.warning("PDF OCR failed (tesseract may not be installed on PATH): %s", e)
+    return "\n".join(ocr_pages)
+
+
+def extract_text_from_image(file_bytes: bytes) -> str:
+    """Run pytesseract OCR on an uploaded image resume."""
+    if pytesseract is None:
+        return ""
+    try:
+        img = Image.open(io.BytesIO(file_bytes))
+        raw = pytesseract.image_to_string(img)
+        cleaned = clean_extracted_text(raw)
+        logger.debug("RAW EXTRACTED TEXT (IMAGE OCR):\n%s", cleaned)
+        return cleaned
+    except Exception as e:
+        logger.warning("Image OCR failed: %s", e)
+        return ""
+
 
 def extract_text_from_pdf(file_bytes: bytes) -> str:
-    text = ""
+    """
+    Extract text from PDF:
+    1. PyMuPDF reading-order extraction
+    2. Fallback to pdfplumber
+    3. Fallback to pytesseract OCR for scanned/empty PDFs
+    """
+    raw_text = ""
     try:
-        with pdfplumber.open(io.BytesIO(file_bytes)) as pdf:
-            for page in pdf.pages:
-                extracted = page.extract_text()
-                if extracted:
-                    text += extracted + "\n"
-    except Exception:
-        pass
-        
-    if not text.strip():
+        raw_text = _extract_pdf_pymupdf_reading_order(file_bytes)
+    except Exception as e:
+        logger.warning("PyMuPDF extraction failed, falling back to pdfplumber: %s", e)
+
+    if len(raw_text.strip()) < 40:
         try:
-            reader = PyPDF2.PdfReader(io.BytesIO(file_bytes))
-            for page in reader.pages:
-                extracted = page.extract_text()
-                if extracted:
-                    text += extracted + "\n"
+            with pdfplumber.open(io.BytesIO(file_bytes)) as pdf:
+                pages = [p.extract_text() or "" for p in pdf.pages]
+                fallback_text = "\n".join(pages)
+                if len(fallback_text.strip()) > len(raw_text.strip()):
+                    raw_text = fallback_text
         except Exception as e:
-            print(f"Error extracting PDF: {e}")
-            
-    return text
+            logger.warning("pdfplumber extraction failed: %s", e)
+
+    if len(raw_text.strip()) < 40:
+        ocr_text = _extract_ocr_from_pdf(file_bytes)
+        if len(ocr_text.strip()) > len(raw_text.strip()):
+            raw_text = ocr_text
+
+    cleaned = clean_extracted_text(raw_text)
+    logger.debug("RAW EXTRACTED TEXT (PDF, %d chars):\n%s", len(cleaned), cleaned)
+    return cleaned
+
 
 def extract_text_from_docx(file_bytes: bytes) -> str:
-    text = ""
+    """Extract text from DOCX paragraphs and tables, then clean."""
+    parts: List[str] = []
     try:
         doc = docx.Document(io.BytesIO(file_bytes))
         for para in doc.paragraphs:
-            if para.text:
-                text += para.text + "\n"
+            if para.text and para.text.strip():
+                parts.append(para.text.strip())
+        for table in doc.tables:
+            for row in table.rows:
+                row_cells = [c.text.strip() for c in row.cells if c.text and c.text.strip()]
+                if row_cells:
+                    parts.append(" | ".join(dict.fromkeys(row_cells)))
     except Exception as e:
-        print(f"Error extracting DOCX: {e}")
-    return text
+        logger.warning("Error extracting DOCX: %s", e)
+
+    cleaned = clean_extracted_text("\n".join(parts))
+    logger.debug("RAW EXTRACTED TEXT (DOCX, %d chars):\n%s", len(cleaned), cleaned)
+    return cleaned
+
 
 def extract_email(text: str) -> Optional[str]:
-    email_regex = r'\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,7}\b'
-    match = re.search(email_regex, text)
+    match = re.search(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,7}\b", text)
     return match.group(0) if match else None
 
+
 def extract_phone(text: str) -> Optional[str]:
-    # Matches international (+91, +1, etc), 10-digit spaced (98765 43210), hyphenated, or dotted formats
-    phone_pattern = r'(?:(?:\+|00)\d{1,3}[\s.-]?)?(?:\(?\d{1,5}\)?[\s.-]?){1,5}\d{2,5}'
-    
-    lines = text.split('\n')
-    keywords = ['phone', 'mob', 'tel', 'cell', 'contact', 'ph:', 'm:', 't:', '+91', '+1']
-    
-    # Check top 25 lines or lines containing contact keywords first
+    phone_pattern = r"(?:(?:\+|00)\d{1,3}[\s.-]?)?(?:\(?\d{1,5}\)?[\s.-]?){1,5}\d{2,5}"
+    lines = text.split("\n")
+    keywords = ["phone", "mob", "tel", "cell", "contact", "ph:", "m:", "t:", "+91", "+1"]
     priority_lines = [line for idx, line in enumerate(lines) if idx < 25 or any(kw in line.lower() for kw in keywords)]
-    
+
     for line in priority_lines + lines:
         for match in re.finditer(phone_pattern, line):
             candidate = match.group(0).strip()
-            digits = re.sub(r'\D', '', candidate)
-            # A valid phone number typically has between 10 and 15 digits
+            digits = re.sub(r"\D", "", candidate)
             if 10 <= len(digits) <= 15:
-                # Exclude date ranges or years like 2018 - 2022
-                if re.match(r'^(19|20)\d{2}[\s.-]+(19|20)\d{2}', candidate):
+                if re.match(r"^(19|20)\d{2}[\s.-]+(19|20)\d{2}", candidate):
                     continue
-                # Exclude PIN codes or random IDs if not formatted like a phone
                 return candidate
     return None
+
+
+def extract_links(text: str) -> Dict[str, Optional[str]]:
+    linkedin = re.search(r"(?:https?://)?(?:www\.)?linkedin\.com/in/[A-Za-z0-9_-]+/?", text, re.IGNORECASE)
+    github = re.search(r"(?:https?://)?(?:www\.)?github\.com/[A-Za-z0-9_-]+/?", text, re.IGNORECASE)
+    portfolio = None
+    for m in re.finditer(r"https?://[^\s|]+", text, re.IGNORECASE):
+        url = m.group(0).rstrip(".,;)")
+        if "linkedin.com" not in url.lower() and "github.com" not in url.lower():
+            portfolio = url
+            break
+    return {
+        "linkedin": linkedin.group(0) if linkedin else None,
+        "github": github.group(0) if github else None,
+        "portfolio": portfolio,
+    }
+
 
 def extract_name(text: str, email: Optional[str] = None) -> str:
     lines = [line.strip() for line in text.split("\n") if line.strip()]
     if not lines:
         return "Candidate"
-        
-    ignore_words = ["resume", "curriculum vitae", "cv", "bio-data", "biodata", "profile", "contact", "page", "personal information"]
-    
+
+    ignore_words = {"resume", "curriculum vitae", "cv", "bio-data", "biodata", "profile", "contact", "page", "personal information"}
     for line in lines[:10]:
-        clean_line = line.strip()
-        clean_line = re.sub(r'^(candidate\s+)?name\s*[:\-]\s*', '', clean_line, flags=re.IGNORECASE).strip()
-        
-        if clean_line.lower() in ignore_words or any(clean_line.lower() == w for w in ignore_words):
+        clean_line = re.sub(r"^(candidate\s+)?name\s*[:\-]\s*", "", line, flags=re.IGNORECASE).strip()
+        if clean_line.lower() in ignore_words:
             continue
-            
         if email and email.lower() in clean_line.lower():
             continue
-        if "@" in clean_line or "http" in clean_line.lower() or "www." in clean_line.lower() or "linkedin" in clean_line.lower():
+        if any(tok in clean_line.lower() for tok in ["@", "http", "www.", "linkedin", "github"]):
             continue
-        if re.search(r'\d{3,}', clean_line):
+        if re.search(r"\d{3,}", clean_line):
             continue
-            
         words = clean_line.split()
-        if 1 <= len(words) <= 4 and len(clean_line) < 40 and not any(char in clean_line for char in ['|', '•', ':', '@', '/', '\\', '[', ']']):
+        if 1 <= len(words) <= 4 and len(clean_line) < 40 and not any(ch in clean_line for ch in ["|", "•", ":", "@", "/", "\\", "[", "]"]):
             return clean_line
-            
-    return lines[0][:30] if lines else "Candidate"
+
+    return lines[0][:30]
+
 
 def extract_skills(text: str) -> List[str]:
-    found_skills = set()
-    text_lower = text.lower()
-    
-    for skill in COMMON_SKILLS:
-        # Use boundary check that supports special characters like C++, C#, .NET, Vue.js
-        pattern = r'(?:^|\s|,|\/|\(|\[|\|\•|;)' + re.escape(skill.lower()) + r'(?=$|\s|,|\.|\/|\)|\]|\|\•|;)'
-        if re.search(pattern, text_lower):
-            found_skills.add(skill)
-            
-    return sorted(list(found_skills))
+    """
+    Extract and normalize skills from the entire text using word-boundary regexes
+    built from skills.json. Deduplicates and returns sorted canonical names.
+    """
+    if not text:
+        return []
+    found = set()
+    for canonical, pattern in SKILL_PATTERNS:
+        if pattern.search(text):
+            found.add(canonical)
+    return sorted(found)
 
-def extract_section(text: str, keywords: List[str]) -> str:
-    lines = text.split("\n")
-    section_lines = []
-    capture = False
-    
-    all_headers = ["experience", "employment", "work history", "education", "academic", "qualifications", "projects", "skills", "summary", "objective", "certifications", "languages", "achievements"]
-    stop_keywords = [h for h in all_headers if not any(kw in h or h in kw for kw in keywords)]
 
-    for line in lines:
-        line_clean = line.strip().lower()
-        if not line_clean:
-            if capture:
-                section_lines.append(line)
+SECTION_ALIASES: Dict[str, List[str]] = {
+    "summary": ["summary", "professional summary", "career summary", "profile", "objective", "career objective", "about me"],
+    "skills": ["skills", "skill summary", "technical skills", "core competencies", "technologies", "tech stack", "key skills"],
+    "experience": ["experience", "work experience", "professional experience", "employment", "employment history", "work history", "internships"],
+    "projects": ["projects", "key projects", "academic projects", "personal projects", "selected projects"],
+    "education": ["education", "academic background", "academic qualifications", "qualifications"],
+    "certifications": ["certifications", "certificates", "licenses & certifications", "courses & certifications", "achievements & certifications"],
+}
+
+# Other headings that should terminate the current section cleanly without mixing
+STOP_ONLY_HEADERS = ["core strengths", "strengths", "achievements", "awards", "publications", "languages", "interests", "hobbies", "references", "declaration"]
+
+
+def _detect_section_heading(line: str) -> Optional[str]:
+    """Return canonical section name if the line is a standalone section heading, else None."""
+    stripped = line.strip().rstrip(":").strip()
+    if not stripped or len(stripped.split()) > 6 or len(stripped) > 55:
+        return None
+    # Reject lines that look like sentences or contain contact symbols
+    if any(ch in stripped for ch in ["@", "|", "•", "."]) and len(stripped.split()) > 3:
+        return None
+
+    lower = re.sub(r"[^a-z0-9\s&/-]", "", stripped.lower()).strip()
+    for canonical, aliases in SECTION_ALIASES.items():
+        if lower in aliases:
+            return canonical
+    if lower in STOP_ONLY_HEADERS:
+        return "__other__"
+    return None
+
+
+def parse_sections(raw_text: str) -> Dict[str, str]:
+    """
+    Split resume into clean, non-overlapping sections:
+    summary, skills, experience, projects, education, certifications.
+    """
+    sections: Dict[str, List[str]] = {
+        "summary": [],
+        "skills": [],
+        "experience": [],
+        "projects": [],
+        "education": [],
+        "certifications": [],
+    }
+    current_section: Optional[str] = None
+
+    for line in raw_text.splitlines():
+        heading = _detect_section_heading(line)
+        if heading is not None:
+            current_section = None if heading == "__other__" else heading
             continue
-            
-        words = line_clean.split()
-        # Header trigger: short line containing any keyword
-        if len(words) <= 7 and any(re.search(r'\b' + re.escape(kw) + r'\b', line_clean) for kw in keywords):
-            capture = True
-            continue
-            
-        # Stop trigger: short line containing another section header keyword
-        if capture and len(words) <= 7 and any(re.search(r'\b' + re.escape(sh) + r'\b', line_clean) for sh in stop_keywords):
-            break
-            
-        if capture:
-            section_lines.append(line)
-            
-    return "\n".join(section_lines).strip()
+        if current_section is not None:
+            sections[current_section].append(line)
+
+    return {k: "\n".join(v).strip() for k, v in sections.items()}
+
 
 def parse_resume(raw_text: str) -> Dict[str, Any]:
     email = extract_email(raw_text)
     phone = extract_phone(raw_text)
+    links = extract_links(raw_text)
     name = extract_name(raw_text, email)
+    sections = parse_sections(raw_text)
+
+    # Extract skills from the WHOLE resume (summary, skills, projects, experience, etc.)
     skills = extract_skills(raw_text)
-    
-    exp_text = extract_section(raw_text, ["experience", "employment", "work history"])
-    if not exp_text:
-        exp_lines = [l for l in raw_text.split("\n") if any(yr in l for yr in ["2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "Present", "years", "Developer", "Engineer", "Manager", "Intern"])]
-        exp_text = "\n".join(exp_lines[:6]) if exp_lines else "No work experience section identified in resume."
 
-    edu_text = extract_section(raw_text, ["education", "academic", "qualifications", "degree"])
-    if not edu_text:
-        edu_lines = [l for l in raw_text.split("\n") if any(deg in l.lower() for deg in ["b.tech", "b.e", "m.tech", "bachelor", "master", "phd", "degree", "university", "college", "school", "b.sc", "m.sc", "diploma"])]
-        edu_text = "\n".join(edu_lines[:4]) if edu_lines else "No education details identified in resume."
+    exp_text = sections["experience"]
+    edu_text = sections["education"]
+    proj_text = sections["projects"]
+    projects = [p.lstrip("- •*").strip() for p in proj_text.splitlines() if len(p.strip()) > 8][:10]
 
-    proj_text = extract_section(raw_text, ["projects", "key projects", "academic projects"])
-    projects = [p.strip("- •*").strip() for p in proj_text.split("\n") if len(p.strip()) > 10][:5]
-    if not projects:
-        projects = []
-
-    return {
+    parsed = {
         "name": name,
         "email": email or "Not Specified",
         "phone": phone or "Not Specified",
-        "skills": skills if skills else ["No specific tech skills detected"],
-        "experience": exp_text[:400] if exp_text else "No work experience detected.",
-        "education": edu_text[:300] if edu_text else "No education detected.",
-        "projects": projects
+        "links": links,
+        "skills": skills,
+        "sections": sections,
+        "experience": exp_text if exp_text else "No work experience section identified in resume.",
+        "education": edu_text if edu_text else "No education details identified in resume.",
+        "projects": projects,
+        "certifications": sections["certifications"],
     }
+    logger.debug("PARSED SECTIONS: %s", {k: bool(v) for k, v in sections.items()})
+    logger.debug("EXTRACTED SKILLS (%d): %s", len(skills), skills)
+    return parsed
 
-def validate_is_resume(text: str) -> tuple[bool, str]:
+
+def validate_is_resume(text: str) -> Tuple[bool, str]:
     if not text or len(text.strip()) < 40:
-        return False, "This file does not appear to be a resume (the document is empty or unreadable). Please upload a valid PDF or DOCX resume."
-        
+        return False, "No readable text found in this document (it may be empty or a scanned image without OCR). Please upload a valid PDF or DOCX resume."
+
     text_lower = text.lower()
-    
     resume_indicators = [
         "experience", "education", "skills", "projects", "employment",
         "work history", "summary", "objective", "profile", "qualifications",
         "curriculum vitae", "resume", "university", "college", "school",
         "bachelor", "master", "phd", "degree", "diploma", "certifications",
-        "achievements", "technologies", "technical", "languages", "developer", "engineer", "manager", "intern"
+        "achievements", "technologies", "technical", "languages", "developer",
+        "engineer", "manager", "intern", "cgpa", "gpa", "b.e", "b.tech",
     ]
-    
-    found_indicators = sum(1 for ind in resume_indicators if re.search(r'\b' + ind + r'\b', text_lower))
-    
-    has_email = bool(re.search(r'[\w\.-]+@[\w\.-]+\.\w+', text))
-    has_phone = bool(re.search(r'(\+\d{1,3}[\s-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}', text))
-    
+
+    found_indicators = sum(1 for ind in resume_indicators if re.search(r"\b" + re.escape(ind) + r"\b", text_lower))
+    has_email = bool(extract_email(text))
+    has_phone = bool(extract_phone(text))
+
     if found_indicators < 2:
         return False, "This file is not recognized as a resume. We could not detect standard resume sections or terminology (such as Experience, Education, or Skills)."
-        
+
     if found_indicators == 2 and not (has_email or has_phone):
         return False, "This document lacks contact information and structured resume sections. Please upload a valid, complete resume."
-        
+
     return True, "Valid resume"

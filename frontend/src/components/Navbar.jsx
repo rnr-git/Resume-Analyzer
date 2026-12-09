@@ -1,72 +1,105 @@
 import React from 'react';
-import { Sparkles, Award, Layers, Briefcase } from 'lucide-react';
+import { LayoutGrid, Briefcase, Layers, Lightbulb, RefreshCw, Play } from 'lucide-react';
 import logo from '../assets/logo.png';
+import { Button, Tabs } from './ui';
 
-export default function Navbar({ activeTab, setActiveTab, onRefresh }) {
+export default function Navbar({
+  activeTab,
+  setActiveTab,
+  onRefresh,
+  hasData,
+  atsScore,
+  onLoadSample,
+  isLoading,
+}) {
   const navItems = [
-    { id: 'dashboard', label: 'ATS Score', icon: Award },
-    { id: 'gaps', label: 'Skill Gaps & Roadmap', icon: Layers },
-    { id: 'feedback', label: 'AI Feedback', icon: Sparkles },
-    { id: 'jobs', label: 'Job Matcher', icon: Briefcase },
+    { id: 'dashboard', label: 'Overview', icon: LayoutGrid, badge: hasData && atsScore != null ? Math.round(atsScore) : null },
+    { id: 'jobs', label: 'Job Matches', icon: Briefcase },
+    { id: 'gaps', label: 'Skill Gaps', icon: Layers },
+    { id: 'feedback', label: 'Tips', icon: Lightbulb },
   ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#080B14]/80 backdrop-blur-2xl transition-all duration-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-        <div className="flex items-center space-x-3.5 cursor-pointer group" onClick={() => setActiveTab('dashboard')}>
-          <div className="w-12 h-12 rounded-2xl overflow-hidden bg-white p-0.5 flex items-center justify-center shadow-lg shadow-violet-500/30 border border-violet-500/40 group-hover:scale-105 group-hover:rotate-1 transition-all duration-300">
-            <img src={logo} alt="Website Logo" className="w-full h-full object-contain rounded-xl" />
+    <header className="sticky top-0 z-40 bg-[var(--bg)] border-b border-[var(--border)] transition-colors duration-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        {/* Logo */}
+        <button
+          type="button"
+          onClick={() => setActiveTab('dashboard')}
+          className="flex items-center gap-3 text-left rounded-pill pr-2 focus-visible:shadow-neu-focus"
+        >
+          <div className="w-11 h-11 rounded-neu-sm bg-[var(--surface)] shadow-neu-1 p-1 flex items-center justify-center overflow-hidden">
+            <img
+              src={logo}
+              alt="ResumeAI Logo"
+              width={44}
+              height={44}
+              loading="eager"
+              decoding="async"
+              className="w-full h-full object-contain rounded-lg"
+            />
           </div>
           <div>
-            <span className="text-2xl font-black tracking-tight bg-gradient-to-r from-white via-violet-200 to-cyan-400 bg-clip-text text-transparent group-hover:to-pink-400 transition-all duration-500">
+            <span className="text-xl font-bold tracking-tight text-[var(--text)] block leading-none">
               ResumeAI
             </span>
-            <span className="block text-[10px] text-violet-400 font-extrabold tracking-[0.2em] uppercase">Next-Gen Career AI</span>
+            <span className="text-[11px] font-medium text-[var(--text-muted)] tracking-wide">
+              Resume Analyzer &amp; Matcher
+            </span>
           </div>
-        </div>
+        </button>
 
-        <nav className="hidden md:flex items-center space-x-1.5 bg-white/[0.03] p-1.5 rounded-2xl border border-white/10 shadow-inner">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const isActive = activeTab === item.id;
-            return (
-              <button
-                key={item.id}
-                onClick={() => setActiveTab(item.id)}
-                className={`flex items-center space-x-2.5 px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-300 ${
-                  isActive
-                    ? 'bg-gradient-to-r from-violet-600 via-indigo-600 to-cyan-500 text-white shadow-lg shadow-violet-500/25 scale-[1.02]'
-                    : 'text-slate-400 hover:text-white hover:bg-white/[0.06]'
-                }`}
-              >
-                <Icon className={`w-4 h-4 transition-transform duration-300 ${isActive ? 'text-white scale-110 animate-pulse' : 'text-slate-400'}`} />
-                <span>{item.label}</span>
-              </button>
-            );
-          })}
-        </nav>
+        {/* Desktop Segmented Tabs */}
+        {hasData && (
+          <div className="hidden lg:flex items-center">
+            <Tabs
+              variant="segmented"
+              layoutId="desktop-nav-pill"
+              items={navItems}
+              activeId={activeTab}
+              onChange={setActiveTab}
+            />
+          </div>
+        )}
 
-      </div>
-      
-      {/* Mobile nav bar */}
-      <div className="md:hidden flex overflow-x-auto px-4 py-3 space-x-2 bg-[#080B14] border-t border-white/10">
-        {navItems.map((item) => {
-          const Icon = item.icon;
-          const isActive = activeTab === item.id;
-          return (
-            <button
-              key={item.id}
-              onClick={() => setActiveTab(item.id)}
-              className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-200 ${
-                isActive ? 'bg-gradient-to-r from-violet-600 to-cyan-500 text-white shadow-md' : 'text-slate-400 bg-white/[0.04]'
-              }`}
+        {/* Right Controls */}
+        <div className="flex items-center gap-3">
+          {!hasData ? (
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={onLoadSample}
+              disabled={isLoading}
             >
-              <Icon className="w-3.5 h-3.5" />
-              <span>{item.label}</span>
-            </button>
-          );
-        })}
+              <Play className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+              <span className="hidden sm:inline">Sample Demo</span>
+            </Button>
+          ) : (
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={onRefresh}
+              aria-label="Reset and upload another resume"
+            >
+              <RefreshCw className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+              <span className="hidden sm:inline">New Resume</span>
+            </Button>
+          )}
+        </div>
       </div>
+
+      {/* Mobile Horizontally Scrollable Pill Bar */}
+      {hasData && (
+        <div className="lg:hidden px-4 py-2.5 border-t border-[var(--border)] overflow-x-auto">
+          <Tabs
+            variant="segmented"
+            layoutId="mobile-nav-pill"
+            items={navItems}
+            activeId={activeTab}
+            onChange={setActiveTab}
+          />
+        </div>
+      )}
     </header>
   );
 }

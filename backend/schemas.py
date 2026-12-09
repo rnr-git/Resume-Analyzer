@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel
 from typing import List, Dict, Any, Optional
 import datetime
 
@@ -31,22 +31,27 @@ class ParsedResume(BaseModel):
     name: str
     email: Optional[str] = None
     phone: Optional[str] = None
+    links: Optional[Dict[str, Optional[str]]] = {}
     skills: List[str] = []
+    sections: Optional[Dict[str, str]] = {}
     experience: str = ""
     education: str = ""
     projects: List[str] = []
+    certifications: Optional[str] = ""
 
 # ATS Score Schemas
 class ScoreBreakdown(BaseModel):
     skills_match: float
-    experience: float
-    projects: float
-    keywords: float
-    formatting: float
+    experience_relevance: float
+    section_completeness: float
+    contact_links: float
+    formatting_readability: float
 
 class ATSResult(BaseModel):
     ats_score: float
     score_breakdown: ScoreBreakdown
+    matched_keywords: List[str] = []
+    missing_keywords: List[str] = []
 
 # Keyword & Skill Gap Schemas
 class KeywordSuggestions(BaseModel):
@@ -54,6 +59,21 @@ class KeywordSuggestions(BaseModel):
     required_skills: List[str]
     resume_contains: List[str]
     missing_skills: List[str]
+
+class LearningResource(BaseModel):
+    platform: str
+    title: str
+    url: str
+    type: str
+    cost: str
+
+class SkillImprovementItem(BaseModel):
+    skill: str
+    priority: str
+    frequency: int = 1
+    why_it_matters: str
+    estimated_time: str
+    resources: List[LearningResource] = []
 
 class RoadmapWeek(BaseModel):
     week: int
@@ -78,7 +98,9 @@ class SkillGapAnalysis(BaseModel):
     current_skills: List[str]
     target_job: str
     missing_skills: List[str]
-    learning_roadmap: List[RoadmapWeek]
+    skills_to_improve: List[SkillImprovementItem] = []
+    resume_tips: List[str] = []
+    learning_roadmap: List[RoadmapWeek] = []
     recommended_ides: Optional[List[RecommendedIDE]] = []
     project_ideas: Optional[List[ProjectIdea]] = []
 
@@ -90,20 +112,20 @@ class AIFeedbackItem(BaseModel):
     impact: str
 
 # Job Recommendation Schemas
-class HiringCompany(BaseModel):
-    name: str
-    industry: str
-    hiring_focus: str
-    needed_skills: List[str]
-
 class JobRecommendation(BaseModel):
     job_title: str
+    domain: Optional[str] = None
+    experience_level: Optional[str] = None
     match_percentage: float
-    required_skills: List[str]
-    matched_skills: List[str]
+    semantic_score: Optional[float] = 0.0
+    skill_score: Optional[float] = 0.0
+    required_skills: List[str] = []
+    must_have_skills: List[str] = []
+    nice_to_have_skills: List[str] = []
+    matched_skills: List[str] = []
+    missing_skills: List[str] = []
+    match_reason: Optional[str] = ""
     description: Optional[str] = None
-    certifications: Optional[List[str]] = []
-    hiring_companies: Optional[List[HiringCompany]] = []
 
 # Full Analysis Response
 class FullAnalysisResponse(BaseModel):
@@ -123,4 +145,4 @@ class HistoryItem(BaseModel):
     filename: str
     ats_score: float
     created_at: str
-    score_breakdown: ScoreBreakdown
+    score_breakdown: Dict[str, Any]
