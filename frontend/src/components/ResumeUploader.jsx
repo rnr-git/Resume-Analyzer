@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { UploadCloud, FileCheck, Target, ArrowRight, Loader2 } from 'lucide-react';
+import { UploadCloud, FileCheck, Target, ArrowRight, Loader2, X } from 'lucide-react';
 import { Button, Card, Chip, Alert, ProgressBar, Select } from './ui';
 
 const QUICK_ROLES = [
@@ -345,12 +345,57 @@ export default function ResumeUploader({
               )}
             </div>
 
-            <Button
-              variant="primary"
-              onClick={() => fileInputRef.current?.click()}
-            >
-              <span>{selectedFile ? 'Change file' : 'Browse files'}</span>
-            </Button>
+            {!selectedFile ? (
+              <Button
+                variant="primary"
+                onClick={() => fileInputRef.current?.click()}
+              >
+                <span>Browse files</span>
+              </Button>
+            ) : (
+              <motion.div
+                initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.92 }}
+                animate={prefersReduced ? { opacity: 1 } : { opacity: 1, scale: 1 }}
+                transition={{ duration: 0.22, ease: 'easeOut' }}
+                className="inline-flex items-center gap-3 px-5 py-2.5 rounded-pill bg-[var(--surface)] shadow-neu-1 border border-[var(--badge-success-border)]"
+              >
+                {/* Animated 3-dot pulse indicator */}
+                <span className="inline-flex items-center gap-1" aria-hidden="true">
+                  {[0, 1, 2].map((dot) => (
+                    <motion.span
+                      key={dot}
+                      animate={
+                        prefersReduced
+                          ? undefined
+                          : { y: [0, -3, 0], opacity: [0.5, 1, 0.5] }
+                      }
+                      transition={{
+                        duration: 1.1,
+                        repeat: Infinity,
+                        delay: dot * 0.16,
+                        ease: 'easeInOut',
+                      }}
+                      className="w-1.5 h-1.5 rounded-full bg-[var(--primary)]"
+                    />
+                  ))}
+                </span>
+                <span className="text-xs font-bold text-[var(--badge-success-text)]">
+                  Resume Ready for Analysis
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedFile(null);
+                    setIsStagingFile(false);
+                    if (fileInputRef.current) fileInputRef.current.value = '';
+                  }}
+                  aria-label="Remove selected file"
+                  className="w-5 h-5 rounded-full bg-[var(--track-inset-bg)] hover:bg-[var(--badge-danger-bg)] text-[var(--text-muted)] hover:text-[var(--badge-danger-text)] flex items-center justify-center transition-colors"
+                >
+                  <X className="w-3 h-3" strokeWidth={2.4} aria-hidden="true" />
+                </button>
+              </motion.div>
+            )}
           </div>
         </div>
 
