@@ -53,9 +53,11 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    min-width: 1200px;
   }
 
   body {
+    min-width: 1200px;
     background-color: var(--bg);
     overscroll-behavior-y: contain;
     background-image:
