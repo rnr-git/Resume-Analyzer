@@ -28,6 +28,7 @@ export default function ResumeUploader({
 }) {
   const [dragActive, setDragActive] = useState(false);
   const [selectedFile, setSelectedFile] = useState(null);
+  const [isStagingFile, setIsStagingFile] = useState(false);
   const [inlineNotice, setInlineNotice] = useState(null);
   const [loadingStep, setLoadingStep] = useState(0);
   const fileInputRef = useRef(null);
@@ -109,6 +110,8 @@ export default function ResumeUploader({
     ) {
       setInlineNotice(null);
       setSelectedFile(file);
+      setIsStagingFile(true);
+      setTimeout(() => setIsStagingFile(false), 450);
     } else {
       setInlineNotice('Unsupported file format. Please upload a PDF, DOCX, TXT, PNG, or JPG resume.');
     }
@@ -276,13 +279,22 @@ export default function ResumeUploader({
               <AnimatePresence mode="wait">
                 {selectedFile ? (
                   <motion.div
-                    key="file-ready"
-                    initial={prefersReduced ? { opacity: 0 } : { scale: 0.75, opacity: 0 }}
+                    key={selectedFile.name + (isStagingFile ? '-staging' : '-ready')}
+                    initial={prefersReduced ? { opacity: 0 } : { scale: 0.72, opacity: 0 }}
                     animate={prefersReduced ? { opacity: 1 } : { scale: 1, opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ type: 'spring', stiffness: 420, damping: 24 }}
-                    className="w-16 h-16 rounded-full bg-[var(--badge-success-bg)] border border-[var(--badge-success-border)] shadow-neu-1 flex items-center justify-center text-[var(--badge-success-text)]"
+                    transition={{ type: 'spring', stiffness: 420, damping: 22 }}
+                    className="relative w-16 h-16 rounded-full bg-[var(--badge-success-bg)] border border-[var(--badge-success-border)] shadow-neu-1 flex items-center justify-center text-[var(--badge-success-text)]"
                   >
+                    {!prefersReduced && isStagingFile && (
+                      <motion.span
+                        aria-hidden="true"
+                        initial={{ scale: 0.9, opacity: 0.7 }}
+                        animate={{ scale: 1.45, opacity: 0 }}
+                        transition={{ duration: 0.45, ease: 'easeOut' }}
+                        className="absolute inset-0 rounded-full border-2 border-[var(--primary)]"
+                      />
+                    )}
                     <FileCheck className="w-8 h-8" strokeWidth={2.2} aria-hidden="true" />
                   </motion.div>
                 ) : (
@@ -298,15 +310,33 @@ export default function ResumeUploader({
               </AnimatePresence>
             </div>
 
-            <div className="space-y-1.5">
+            <div className="space-y-2 w-full max-w-sm">
               <p className="text-[20px] font-semibold text-[var(--text)] break-words">
                 {selectedFile ? selectedFile.name : 'Drop your resume (PDF/DOCX) here'}
               </p>
               {selectedFile ? (
-                <div className="flex items-center justify-center gap-2">
-                  <span className="px-3 py-0.5 rounded-pill bg-[var(--badge-success-bg)] text-[var(--badge-success-text)] border border-[var(--badge-success-border)] text-xs font-bold">
-                    ✓ Ready ({(selectedFile.size / 1024).toFixed(0)} KB)
-                  </span>
+                <div className="space-y-2">
+                  {isStagingFile ? (
+                    <div className="w-full h-2 rounded-pill bg-[var(--track-inset-bg)] shadow-neu-inset overflow-hidden p-[2px]">
+                      <motion.div
+                        initial={{ width: '0%' }}
+                        animate={{ width: '100%' }}
+                        transition={{ duration: 0.4, ease: 'easeOut' }}
+                        className="h-full rounded-pill bg-[var(--primary)]"
+                      />
+                    </div>
+                  ) : (
+                    <motion.div
+                      initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 4 }}
+                      animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
+                      transition={{ duration: 0.2, ease: 'easeOut' }}
+                      className="flex items-center justify-center gap-2"
+                    >
+                      <span className="px-3 py-0.5 rounded-pill bg-[var(--badge-success-bg)] text-[var(--badge-success-text)] border border-[var(--badge-success-border)] text-xs font-bold">
+                        ✓ Ready ({(selectedFile.size / 1024).toFixed(0)} KB)
+                      </span>
+                    </motion.div>
+                  )}
                 </div>
               ) : (
                 <p className="text-sm text-[var(--text-muted)]">

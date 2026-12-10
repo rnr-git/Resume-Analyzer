@@ -381,10 +381,7 @@ export default function JobRecommendations({ jobRecommendations = [], initialSel
               </div>
 
               {/* Sticky Modal Footer */}
-              <div className="px-6 py-4 border-t border-[var(--border)] flex items-center justify-between gap-3 shrink-0">
-                <span className="text-xs text-[var(--text-muted)] font-medium">
-                  Press <kbd className="px-2 py-0.5 rounded bg-[var(--track-inset-bg)] font-mono text-[11px]">Esc</kbd> to close
-                </span>
+              <div className="px-6 py-4 border-t border-[var(--border)] flex items-center justify-end shrink-0">
                 <Button variant="primary" size="sm" onClick={() => setSelectedJob(null)}>
                   Close
                 </Button>
