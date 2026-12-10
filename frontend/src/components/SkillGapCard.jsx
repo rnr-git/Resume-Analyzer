@@ -1,15 +1,13 @@
 import React, { memo, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
 import { Clock, ExternalLink, BookOpen, ChevronDown } from 'lucide-react';
 import { Card } from './ui';
 
 function SkillGapCard({ item, staggerIndex = 0 }) {
   const [expanded, setExpanded] = useState(true);
-  const prefersReduced = useReducedMotion();
 
   const priorityStyle =
     item.priority === 'High'
-      ? 'bg-[var(--badge-danger-bg)] text-[var(--badge-danger-text)] border border-[var(--badge-danger-border)] neu-single-pulse'
+      ? 'bg-[var(--badge-danger-bg)] text-[var(--badge-danger-text)] border border-[var(--badge-danger-border)]'
       : item.priority === 'Medium'
       ? 'bg-[var(--badge-warning-bg)] text-[var(--badge-warning-text)] border border-[var(--badge-warning-border)]'
       : 'bg-[var(--badge-success-bg)] text-[var(--badge-success-text)] border border-[var(--badge-success-border)]';
@@ -63,9 +61,9 @@ function SkillGapCard({ item, staggerIndex = 0 }) {
         </p>
       </div>
 
-      {/* CSS Grid 0fr -> 1fr expand/collapse (zero height animation layout thrashing) */}
+      {/* CSS Grid 0fr -> 1fr expand/collapse */}
       <div
-        className={`grid transition-[grid-template-rows,opacity] duration-250 ease-out ${
+        className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
           expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
         }`}
       >
@@ -76,28 +74,19 @@ function SkillGapCard({ item, staggerIndex = 0 }) {
             </span>
             <div className="flex flex-col gap-2">
               {(item.resources || []).slice(0, 3).map((res, idx) => (
-                <motion.a
+                <a
                   key={idx}
                   href={res.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  initial={prefersReduced ? { opacity: 0 } : { opacity: 0, x: -8 }}
-                  animate={prefersReduced ? { opacity: 1 } : { opacity: 1, x: 0 }}
-                  transition={{
-                    duration: 0.22,
-                    delay: prefersReduced ? 0 : idx * 0.05,
-                    ease: 'easeOut',
-                  }}
-                  className="neu-btn-press relative flex items-center justify-between gap-2 px-4 py-2.5 rounded-pill bg-[var(--surface)] border border-[var(--card-border)] transition-transform duration-200 ease-out hover:-translate-y-[2px] active:translate-y-0 group"
+                  className="flex items-center justify-between gap-2 px-4 py-2.5 rounded-pill bg-[var(--surface)] border border-[var(--card-border)] shadow-neu-1 transition-transform duration-150 ease-out hover:-translate-y-[1px] active:translate-y-0 group"
                 >
-                  <span aria-hidden="true" className="neu-layer-raised pointer-events-none absolute inset-0 rounded-pill shadow-neu-1 transition-opacity duration-200" />
-                  <span aria-hidden="true" className="neu-layer-inset pointer-events-none absolute inset-0 rounded-pill shadow-neu-inset opacity-0 transition-opacity duration-150" />
-                  <div className="relative z-10 min-w-0">
+                  <div className="min-w-0">
                     <span className="text-xs font-semibold text-[var(--text)] group-hover:text-[var(--primary-strong)] block truncate">
                       {res.platform} — {res.title}
                     </span>
                   </div>
-                  <div className="relative z-10 flex items-center gap-2 shrink-0">
+                  <div className="flex items-center gap-2 shrink-0">
                     <span
                       className={`px-2.5 py-0.5 rounded-pill text-[11px] font-bold border ${
                         res.cost === 'free'
@@ -109,7 +98,7 @@ function SkillGapCard({ item, staggerIndex = 0 }) {
                     </span>
                     <ExternalLink className="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-[var(--primary-strong)]" strokeWidth={2} aria-hidden="true" />
                   </div>
-                </motion.a>
+                </a>
               ))}
             </div>
           </div>

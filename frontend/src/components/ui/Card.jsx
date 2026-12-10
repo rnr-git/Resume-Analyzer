@@ -1,7 +1,6 @@
-import React, { memo, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import React from 'react';
 
-function Card({
+export default function Card({
   children,
   level = 1, // 1 | 2 | 3 | 'inset'
   radius = 'card', // 'card' (20px) | 'panel' (28px) | 'sm' (12px)
@@ -12,11 +11,9 @@ function Card({
   padding = 'p-6',
   staggerIndex = null,
   hoverable = false,
+  style,
   ...props
 }) {
-  const prefersReduced = useReducedMotion();
-  const [animating, setAnimating] = useState(staggerIndex !== null && staggerIndex !== undefined);
-
   const shadowClass = {
     1: 'shadow-neu-1',
     2: 'shadow-neu-2',
@@ -31,33 +28,17 @@ function Card({
   }[radius] || 'rounded-neu-card';
 
   const hasStagger = staggerIndex !== null && staggerIndex !== undefined;
-  const initialAnim = hasStagger
-    ? prefersReduced
-      ? { opacity: 0 }
-      : { opacity: 0, y: 10 }
-    : false;
-  const targetAnim = hasStagger
-    ? prefersReduced
-      ? { opacity: 1 }
-      : { opacity: 1, y: 0 }
-    : undefined;
+  const animStyle = hasStagger
+    ? { animationDelay: `${Math.min(staggerIndex, 4) * 35}ms`, ...style }
+    : style;
 
   return (
-    <motion.div
-      initial={initialAnim}
-      animate={targetAnim}
-      onAnimationStart={() => hasStagger && setAnimating(true)}
-      onAnimationComplete={() => setAnimating(false)}
-      transition={{
-        duration: 0.3,
-        ease: [0.22, 1, 0.36, 1],
-        delay: hasStagger && !prefersReduced ? Math.min(staggerIndex, 6) * 0.05 : 0,
-      }}
-      style={animating ? { willChange: 'transform, opacity' } : undefined}
-      className={`relative bg-[var(--surface)] text-[var(--text)] border border-[var(--card-border)] ${
-        hoverable && !prefersReduced
-          ? 'transition-transform duration-200 ease-out hover:-translate-y-[2px]'
-          : ''
+    <div
+      style={animStyle}
+      className={`bg-[var(--surface)] text-[var(--text)] border border-[var(--card-border)] ${
+        hasStagger ? 'neu-card-enter' : ''
+      } ${
+        hoverable ? 'transition-transform duration-150 ease-out hover:-translate-y-[2px]' : ''
       } ${shadowClass} ${radiusClass} ${padding} ${className}`}
       {...props}
     >
@@ -96,8 +77,6 @@ function Card({
         )
       )}
       {children}
-    </motion.div>
+    </div>
   );
 }
-
-export default memo(Card);

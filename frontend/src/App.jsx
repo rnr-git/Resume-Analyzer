@@ -12,10 +12,9 @@ const TAB_ORDER = ['dashboard', 'jobs', 'gaps', 'feedback'];
 
 const tabPanelVariants = {
   enter: ({ dir, reduced }) =>
-    reduced ? { opacity: 0 } : { opacity: 0, x: dir * 14, y: 4 },
-  center: { opacity: 1, x: 0, y: 0 },
-  exit: ({ dir, reduced }) =>
-    reduced ? { opacity: 0 } : { opacity: 0, x: dir * -10 },
+    reduced ? { opacity: 0 } : { opacity: 0, x: dir * 10 },
+  center: { opacity: 1, x: 0 },
+  exit: ({ reduced }) => (reduced ? { opacity: 0 } : { opacity: 0 }),
 };
 
 export default function App() {
@@ -147,7 +146,7 @@ export default function App() {
                 initial="enter"
                 animate="center"
                 exit="exit"
-                transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.16, ease: 'easeOut' }}
               >
                 {activeTab === 'dashboard' && (
                   <ATSDashboard
