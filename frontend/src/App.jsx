@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import axios from 'axios';
 import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'framer-motion';
 import Navbar from './components/Navbar';
 import ResumeUploader from './components/ResumeUploader';
@@ -52,27 +51,48 @@ export default function App() {
       setFilename(file.name);
       setFileType(file.name.split('.').pop().toLowerCase());
     }
-    const formData = new FormData();
-    formData.append('file', file);
-    formData.append('target_role', role || targetRole || 'Full Stack Developer');
 
     try {
-      const res = await axios.post(`${API_BASE}/api/upload`, formData, {
-        headers: { 'Content-Type': 'multipart/form-data' },
+      // Buffer file bytes in memory first so Android content:// URI files never fail mid-stream
+      const buffer = await file.arrayBuffer();
+      const safeFile = new File([buffer], file.name, {
+        type: file.type || 'application/octet-stream',
       });
-      setAnalysisData(res.data);
+
+      const formData = new FormData();
+      formData.append('file', safeFile);
+      formData.append('target_role', role || targetRole || 'Full Stack Developer');
+
+      const response = await fetch(`${API_BASE}/api/upload`, {
+        method: 'POST',
+        body: formData,
+      });
+
+      if (!response.ok) {
+        if (response.status === 413) {
+          setUploadError('File is too large (max 4.5 MB on Vercel). Please compress your PDF or upload a smaller file.');
+        } else {
+          let detail = '';
+          try {
+            const errJson = await response.json();
+            detail = errJson?.detail || '';
+          } catch {
+            // Non-JSON error body
+          }
+          setUploadError(detail || `Upload failed (Server error ${response.status}). Please try another PDF or DOCX file.`);
+        }
+        setAnalysisData(null);
+        setFileUrl(null);
+        setFileType(null);
+        return;
+      }
+
+      const data = await response.json();
+      setAnalysisData(data);
       handleTabChange('dashboard');
     } catch (err) {
       console.error('Error uploading file to API:', err);
-      if (err.response?.status === 413) {
-        setUploadError('File is too large (max 4.5 MB on Vercel). Please compress your PDF or upload a smaller file.');
-      } else if (err.response?.data?.detail) {
-        setUploadError(err.response.data.detail);
-      } else if (err.response?.status) {
-        setUploadError(`Upload failed (Server error ${err.response.status}). Please try another PDF or DOCX file.`);
-      } else {
-        setUploadError('Network error while uploading. Please check your internet connection and try again.');
-      }
+      setUploadError(`Network error while uploading (${err?.message || 'connection failed'}). Please check your internet and try again.`);
       setAnalysisData(null);
       setFileUrl(null);
       setFileType(null);
