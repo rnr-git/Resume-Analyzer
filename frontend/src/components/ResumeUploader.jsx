@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { UploadCloud, FileCheck, Target, ArrowRight } from 'lucide-react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { UploadCloud, FileCheck, Target, ArrowRight, Loader2 } from 'lucide-react';
 import { Button, Card, Chip, Alert, ProgressBar, Select } from './ui';
 
 const QUICK_ROLES = [
@@ -135,11 +135,31 @@ export default function ResumeUploader({
           padding="p-8"
           className="space-y-6"
         >
-          <div className="space-y-2 text-center">
-            <h2 className="text-[28px] font-bold text-[var(--text)]">Analyzing Your Resume</h2>
-            <p className="text-sm text-[var(--text-muted)]">
-              Running text extraction, skill normalization, ATS scoring, and semantic job matching.
-            </p>
+          <div className="flex flex-col items-center gap-4 text-center">
+            {/* Animated Upload / Scanning Icon */}
+            <div className="relative w-20 h-20 flex items-center justify-center">
+              {!prefersReduced && (
+                <motion.div
+                  aria-hidden="true"
+                  animate={{ scale: [1, 1.18, 1], opacity: [0.55, 0.15, 0.55] }}
+                  transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+                  className="absolute inset-0 rounded-full bg-[var(--badge-success-bg)] border border-[var(--badge-success-border)]"
+                />
+              )}
+              <div className="relative w-16 h-16 rounded-full bg-[var(--surface)] shadow-neu-1 border border-[var(--card-border)] flex items-center justify-center text-[var(--primary)]">
+                <Loader2 className="w-8 h-8 animate-spin" strokeWidth={2.2} aria-hidden="true" />
+              </div>
+            </div>
+
+            <div className="space-y-1">
+              <h2 className="text-[26px] sm:text-[28px] font-bold text-[var(--text)]">
+                Uploading &amp; Analyzing Resume
+              </h2>
+              <p className="text-sm text-[var(--text-muted)]">
+                {selectedFile?.name ? `Processing ${selectedFile.name} — ` : ''}
+                extracting text, finding skills, scoring ATS, and matching jobs.
+              </p>
+            </div>
           </div>
 
           <ProgressBar
@@ -252,21 +272,47 @@ export default function ResumeUploader({
           />
 
           <div className="flex flex-col items-center gap-4">
-            <div className="w-16 h-16 rounded-full bg-[var(--surface)] shadow-neu-1 flex items-center justify-center text-[var(--primary-strong)]">
-              {selectedFile ? (
-                <FileCheck className="w-8 h-8" strokeWidth={2} aria-hidden="true" />
-              ) : (
-                <UploadCloud className="w-8 h-8" strokeWidth={2} aria-hidden="true" />
-              )}
+            <div className="relative w-20 h-20 flex items-center justify-center">
+              <AnimatePresence mode="wait">
+                {selectedFile ? (
+                  <motion.div
+                    key="file-ready"
+                    initial={prefersReduced ? { opacity: 0 } : { scale: 0.75, opacity: 0 }}
+                    animate={prefersReduced ? { opacity: 1 } : { scale: 1, opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ type: 'spring', stiffness: 420, damping: 24 }}
+                    className="w-16 h-16 rounded-full bg-[var(--badge-success-bg)] border border-[var(--badge-success-border)] shadow-neu-1 flex items-center justify-center text-[var(--badge-success-text)]"
+                  >
+                    <FileCheck className="w-8 h-8" strokeWidth={2.2} aria-hidden="true" />
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key="file-empty"
+                    animate={prefersReduced ? undefined : { y: [0, -4, 0] }}
+                    transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
+                    className="w-16 h-16 rounded-full bg-[var(--surface)] shadow-neu-1 border border-[var(--card-border)] flex items-center justify-center text-[var(--primary-strong)]"
+                  >
+                    <UploadCloud className="w-8 h-8" strokeWidth={2} aria-hidden="true" />
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
 
-            <div className="space-y-1">
-              <p className="text-[20px] font-semibold text-[var(--text)]">
+            <div className="space-y-1.5">
+              <p className="text-[20px] font-semibold text-[var(--text)] break-words">
                 {selectedFile ? selectedFile.name : 'Drop your resume (PDF/DOCX) here'}
               </p>
-              <p className="text-sm text-[var(--text-muted)]">
-                Supports PDF, DOCX, TXT, and scanned images (Max 4.5MB)
-              </p>
+              {selectedFile ? (
+                <div className="flex items-center justify-center gap-2">
+                  <span className="px-3 py-0.5 rounded-pill bg-[var(--badge-success-bg)] text-[var(--badge-success-text)] border border-[var(--badge-success-border)] text-xs font-bold">
+                    ✓ Ready ({(selectedFile.size / 1024).toFixed(0)} KB)
+                  </span>
+                </div>
+              ) : (
+                <p className="text-sm text-[var(--text-muted)]">
+                  Supports PDF, DOCX, TXT, and scanned images (Max 4.5MB)
+                </p>
+              )}
             </div>
 
             <Button
