@@ -206,8 +206,10 @@ def calculate_ats_score(parsed: Dict[str, Any], raw_text: str, target_role: str 
         chunks = _chunk_text(exp_proj_text)
         job_text = f"{target_job['job_title']} {target_job['description']}"
         sim = _compute_semantic_similarity(chunks, job_text, f"ats::{target_job['job_title']}")
-        # Scale semantic similarity [0.15 .. 0.75] -> [4 .. 20]
-        scaled_sim = max(0.0, min(1.0, (sim - 0.12) / 0.60))
+        if _get_embed_model() is not None:
+            scaled_sim = max(0.0, min(1.0, (sim - 0.12) / 0.60))
+        else:
+            scaled_sim = max(0.0, min(1.0, sim / 0.40))
         depth_bonus = min(4.0, len(parsed.get("projects", [])) * 1.0 + (2.0 if len(sections.get("experience", "")) > 80 else 0.0))
         relevance_score = round(min(20.0, scaled_sim * 16.0 + depth_bonus), 1)
 
@@ -355,9 +357,13 @@ def recommend_jobs(user_skills: List[str], parsed: Optional[Dict[str, Any]] = No
             user_skills, job["must_have_skills"], job["nice_to_have_skills"]
         )
 
-        # Normalize semantic similarity from typical MiniLM range [0.15, 0.78] to [0, 1]
-        sem_norm = max(0.0, min(1.0, (sem_sim - 0.15) / 0.63))
-        final_pct = round((0.60 * sem_norm + 0.40 * skill_ratio) * 100.0, 1)
+        # Normalize semantic similarity: MiniLM [0.15, 0.78] vs lightweight TF/TF-IDF [0.05, 0.45]
+        if _get_embed_model() is not None:
+            sem_norm = max(0.0, min(1.0, (sem_sim - 0.15) / 0.63))
+            final_pct = round((0.60 * sem_norm + 0.40 * skill_ratio) * 100.0, 1)
+        else:
+            sem_norm = max(0.0, min(1.0, sem_sim / 0.42))
+            final_pct = round((0.40 * sem_norm + 0.60 * skill_ratio) * 100.0, 1)
 
         # Domain & relevance filtering:
         # Reject unrelated domains with zero skill overlap or below minimum threshold (32%)

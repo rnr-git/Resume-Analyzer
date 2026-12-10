@@ -95,6 +95,10 @@ export default function ResumeUploader({
 
   const validateAndSetFile = (file) => {
     const name = file.name.toLowerCase();
+    if (file.size > 4.5 * 1024 * 1024) {
+      setInlineNotice('File exceeds 4.5 MB limit. Please compress your PDF or upload a smaller resume.');
+      return;
+    }
     if (
       name.endsWith('.pdf') ||
       name.endsWith('.docx') ||
@@ -261,7 +265,7 @@ export default function ResumeUploader({
                 {selectedFile ? selectedFile.name : 'Drop your resume (PDF/DOCX) here'}
               </p>
               <p className="text-sm text-[var(--text-muted)]">
-                Supports PDF, DOCX, TXT, and scanned images (Max 10MB)
+                Supports PDF, DOCX, TXT, and scanned images (Max 4.5MB)
               </p>
             </div>
 

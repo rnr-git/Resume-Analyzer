@@ -64,10 +64,14 @@ export default function App() {
       handleTabChange('dashboard');
     } catch (err) {
       console.error('Error uploading file to API:', err);
-      if (err.response?.data?.detail) {
+      if (err.response?.status === 413) {
+        setUploadError('File is too large (max 4.5 MB on Vercel). Please compress your PDF or upload a smaller file.');
+      } else if (err.response?.data?.detail) {
         setUploadError(err.response.data.detail);
+      } else if (err.response?.status) {
+        setUploadError(`Upload failed (Server error ${err.response.status}). Please try another PDF or DOCX file.`);
       } else {
-        setUploadError('Could not connect to server or upload failed. Please verify backend is running.');
+        setUploadError('Network error while uploading. Please check your internet connection and try again.');
       }
       setAnalysisData(null);
       setFileUrl(null);
